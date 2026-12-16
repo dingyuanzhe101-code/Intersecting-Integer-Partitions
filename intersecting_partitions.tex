@@ -1,0 +1,3321 @@
+% Compile with pdfLaTeX until cross-references stabilize.
+%!TEX spellcheck = en-US
+
+\documentclass{amsart}
+
+% Mathematics, lists, and tables.
+\usepackage{amssymb, mathtools}
+% Preserve searchable extensible operators in older pdfTeX installations.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{parenleftbig}{0028 FE01}
+  \pdfglyphtounicode{parenrightbig}{0029 FE01}
+  \pdfglyphtounicode{bracketleftbig}{005B FE01}
+  \pdfglyphtounicode{bracketrightbig}{005D FE01}
+  \pdfglyphtounicode{floorleftbig}{230A FE01}
+  \pdfglyphtounicode{floorrightbig}{230B FE01}
+  \pdfglyphtounicode{floorleftbigg}{230A FE03}
+  \pdfglyphtounicode{floorrightbigg}{230B FE03}
+  \pdfglyphtounicode{ceilingleftbigg}{2308 FE03}
+  \pdfglyphtounicode{ceilingrightbigg}{2309 FE03}
+  \pdfglyphtounicode{braceleftBigg}{007B FE04}
+  \pdfglyphtounicode{bracerightBigg}{007D FE04}
+  \pdfglyphtounicode{parenleftBig}{0028 FE02}
+  \pdfglyphtounicode{parenrightBig}{0029 FE02}
+  \pdfglyphtounicode{bracelefttp}{23A7}
+  \pdfglyphtounicode{bracerighttp}{23AB}
+  \pdfglyphtounicode{braceleftbt}{23A9}
+  \pdfglyphtounicode{bracerightbt}{23AD}
+  \pdfglyphtounicode{braceleftmid}{23A8}
+  \pdfglyphtounicode{bracerightmid}{23AC}
+  \pdfglyphtounicode{braceex}{23AA}
+  \pdfglyphtounicode{summationtext}{2211 FE01}
+  \pdfglyphtounicode{producttext}{220F FE01}
+  \pdfglyphtounicode{integraltext}{222B FE01}
+  \pdfglyphtounicode{uniontext}{22C3 FE01}
+  \pdfglyphtounicode{intersectiontext}{22C2 FE01}
+  \pdfglyphtounicode{summationdisplay}{2211 FE02}
+  \pdfglyphtounicode{productdisplay}{220F FE02}
+  \pdfglyphtounicode{integraldisplay}{222B FE02}
+  \pdfglyphtounicode{uniondisplay}{22C3 FE02}
+  \pdfglyphtounicode{intersectiondisplay}{22C2 FE02}
+  \pdfglyphtounicode{bracketleftBig}{005B FE02}
+  \pdfglyphtounicode{bracketrightBig}{005D FE02}
+  \pdfglyphtounicode{braceleftBig}{007B FE02}
+  \pdfglyphtounicode{bracerightBig}{007D FE02}
+  \pdfglyphtounicode{radicalbig}{221A FE01}
+  \pdfglyphtounicode{radicalBig}{221A FE02}
+  \pdfglyphtounicode{radicalbigg}{221A FE03}
+\fi
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\newcommand{\brk}[3][r]{%
+  \begingroup\ifnum#2=1\let\bropen\bigl\let\brclose\bigr
+  \else\let\bropen\Bigl\let\brclose\Bigr\fi
+  \ifx#1s\bropen[#3\brclose]\else
+  \ifx#1c\bropen\{#3\brclose\}\else
+  \bropen(#3\brclose)\fi\fi\endgroup}
+\usepackage{enumitem, etoolbox}
+\usepackage{array, booktabs, floatrow}
+\usepackage[nopatch=footnote]{microtype}
+\floatsetup[table]{capposition=top}
+
+% Graph drawings.
+\usepackage{xcolor, tikz}
+\usetikzlibrary{decorations.pathreplacing}
+\tikzset{
+graph edge/.style={line width=0.65pt},
+graph vertex/.style={circle, fill=black, inner sep=1.3pt},
+segment brace/.style={decorate, decoration={brace, mirror, amplitude=3pt}}
+}
+
+% Citations and hyperlinks; load cleveref after hyperref.
+\usepackage[numbers, sort&compress, nonamebreak, longnamesfirst]{natbib}
+\usepackage[
+backref=page,
+colorlinks=true,
+linkcolor=blue,
+citecolor=green!40!black,
+urlcolor=cyan!45!black
+]{hyperref}
+\usepackage{aliascnt}
+\usepackage[capitalise, nameinlink]{cleveref}
+\renewcommand{\bibfont}{\small}
+
+% Page layout and shared list spacing.
+\setlength{\parskip}{8pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{155truemm}
+\setlength{\topmargin}{0pt}
+\setlength{\headheight}{7truemm}
+\setlength{\headsep}{5truemm}
+\setlength{\textheight}{220truemm}
+\setlist{itemsep=1pt, parsep=2pt, topsep=0.5pt, partopsep=0pt, leftmargin=17pt}
+\allowdisplaybreaks
+\raggedbottom
+
+\numberwithin{equation}{section}
+\numberwithin{table}{section}
+\numberwithin{figure}{section}
+
+% Share numbering while retaining reference types and section prefixes.
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\newaliascnt{conjecture}{theorem}
+\newtheorem{conjecture}[conjecture]{Conjecture}
+\aliascntresetthe{conjecture}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{example}{theorem}
+\newtheorem{example}[example]{Example}
+\aliascntresetthe{example}
+\theoremstyle{remark}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+\theoremstyle{plain}
+
+% Link textual citation authors and join exactly two citations with "and".
+\makeatletter
+\patchcmd{\NAT@citexnum}
+{\NAT@test{\@ne}}
+{\NAT@hyper@{\NAT@test{\@ne}}}
+{}{\PackageError{intersecting-partitions}{Could not link citation authors}{}}
+\let\itsp@citexnum\NAT@citexnum
+\def\NAT@citexnum[#1][#2]#3{%
+\ifNAT@swa\else
+\ifnum\NAT@ctype=\z@
+\@tempcnta\z@
+\@for\@citeb:=#3\do{\advance\@tempcnta\@ne}%
+\ifnum\@tempcnta=\tw@
+\def\NAT@separator{\ and\NAT@penalty}%
+\def\NAT@yrsep{\ and}%
+\fi
+\fi
+\fi
+\itsp@citexnum[#1][#2]{#3}}
+\makeatother
+
+% Balance result spacing and separate proofs from listed statements.
+\makeatletter
+\appto{\thm@space@setup}{%
+\thm@preskip=\parskip
+\thm@postskip=0pt\relax}
+\newif\ifitsp@inresult
+\newdimen\itsp@proofsep
+\newcommand{\itsp@trackresult}[1]{%
+\AtBeginEnvironment{#1}{%
+\itsp@inresulttrue
+\global\itsp@proofsep=0pt\relax}}
+\forcsvlist{\itsp@trackresult}
+{theorem,lemma,proposition,corollary,conjecture,definition,example,remark}
+\newcommand{\itsp@tracklist}{%
+\ifitsp@inresult
+\ifdim\dimexpr\parskip+4pt\relax>\itsp@proofsep
+\global\itsp@proofsep=\dimexpr\parskip+4pt\relax
+\fi
+\fi}
+\AtBeginEnvironment{enumerate}{\itsp@tracklist}
+\expandafter\patchcmd\csname\string\proof\endcsname
+{\trivlist}{%
+\trivlist
+\ifdim\itsp@proofsep>0pt
+\@topsep=\itsp@proofsep
+\else
+\@topsep=3pt
+\fi
+\@topsepadd=0pt\relax
+\global\itsp@proofsep=0pt\relax}
+{}{\PackageError{intersecting-partitions}{Could not adjust proof spacing}{}}
+\makeatother
+
+% Assign reference types per label, including in align.
+\makeatletter
+% Read both plain and typed labels after amsmath defers their output.
+\AddToHook{begindocument/end}{%
+\def\ltx@label#1{\itsp@displaylabel#1\@nil}}
+\def\itsp@displaylabel{%
+\@ifnextchar[\itsp@displaylabel@typed\itsp@displaylabel@plain}
+\def\itsp@displaylabel@typed[#1]#2\@nil{\cref@label[#1]{#2}}
+\def\itsp@displaylabel@plain#1\@nil{\cref@label{#1}}
+\makeatother
+
+% Equation-label lists and cross-reference names.
+\crefrangelabelformat{equation}{\textup{(#3#1#4)--(#5#2#6)}}
+\crefformat{itm}{\upshape#2#1#3}
+\creflabelformat{def}{\upshape(#2#1)#3}
+\crefname{def}{Def.}{Defs.}
+\Crefname{def}{Def.}{Defs.}
+\crefname{conjecture}{Conjecture}{Conjectures}
+\Crefname{conjecture}{Conjecture}{Conjectures}
+\crefname{example}{Example}{Examples}
+\Crefname{example}{Example}{Examples}
+\crefname{equation}{Eq.}{Eqs.}
+\Crefname{equation}{Eq.}{Eqs.}
+\crefname{ineq}{Ineq.}{Ineqs.}
+\Crefname{ineq}{Ineq.}{Ineqs.}
+\crefname{table}{Tab.}{Tabs.}
+\Crefname{table}{Tab.}{Tabs.}
+\crefname{figure}{Fig.}{Figs.}
+\Crefname{figure}{Fig.}{Figs.}
+\crefformat{section}{#2\S#1#3}
+\crefrangeformat{section}{#3\S\S#1#4--#5#2#6}
+\crefmultiformat{section}{#2\S\S#1#3}{ and~#2#1#3}
+{, #2#1#3}{, and~#2#1#3}
+\Crefformat{section}{Section~#2#1#3}
+\Crefrangeformat{section}{Sections~#3#1#4--#5#2#6}
+\Crefmultiformat{section}{Sections~#2#1#3}{ and~#2#1#3}
+{, #2#1#3}{, and~#2#1#3}
+\crefalias{subsection}{section}
+
+% Notation specific to intersecting integer partitions.
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Var}{Var}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\comp}[1]{\overline{#1}}
+\setlength{\emergencystretch}{2em}
+
+\title[Intersecting integer partitions]{Intersecting integer partitions:\\sharp asymptotic size and extremal structure}
+\author{Tony Yuanzhe Ding}
+\author{David Guoliang Wang}
+\author{Wenston J.T. Zang}
+\address[Tony Yuanzhe Ding and David Guoliang Wang]{Beijing Institute of Technology, Beijing, China}
+\address[Wenston J.T. Zang]{Northwestern Polytechnical University, Xi'an, China}
+\hypersetup{pdftitle={Intersecting integer partitions: sharp asymptotic size and extremal structure},pdfauthor={Tony Yuanzhe Ding, David Guoliang Wang, Wenston J.T. Zang}}
+\date{Research notes, 12 December 2026}
+\begin{document}
+\begin{abstract}
+Let $M(n)$ be the largest size of a family of partitions of an integer~$n$ in which every two members share a part value, and let $p(n)$ be the partition number. We prove that the deficit $p(n)-M(n)$ has order $n^{-9/8}\exp(c_*\sqrt n)$ with $c_*=\sqrt{\pi^2/2+2(\log 2)^2}$. An explicit weighted majority attains this order. We pair disjoint supports and count the partitions of the prescribed size within each support by adding extra copies of parts already present. The same comparison gives the order of the deficit for initial cores of size comparable to~$\sqrt n$. Any initial core determining a maximum must have size at least $b_*\sqrt n-O(n^{1/3})$, where $b_*=2\log 2/c_*$. Almost every partition belongs to every maximum family. An integral constraint on accepted supports gives joint bounds on the minimum part and the number of distinct parts, as well as rigidity near the minimum-part bound. We give finite-core reductions and determine the eventual unique optimum, exchanges and stability on each fixed core. Exact computations classify the unrestricted maxima through $n=80$, locate the transitions on six part values through $n=2000$, and certify a unique optimum on eighteen part values that has no weighted-majority representation.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+
+
+
+\section{The extremal problem and the main theorem}
+\label{sec:main}
+
+For an integer~$n\ge 1$ let~$\PP_n$ be the set of integer partitions of~$n$
+and write $p(n)=\abs{\PP_n}$.
+We set $p(0)=1$ and $p(m)=0$ for $m<0$.
+For a partition~$\lambda$ write~$\abs{\lambda}$ for the sum of its parts
+and~$\supp(\lambda)$ for its set of distinct part values.
+A family~$\FF\subseteq\PP_n$ is \emph{intersecting} if
+\[
+\supp(\lambda)\cap\supp(\mu)\ne\varnothing
+\qquad\text{for all $\lambda,\mu\in\FF$}.
+\]
+Two partitions are \emph{disjoint} when their supports are disjoint.
+A partition \emph{avoids} a set~$S$ of part values
+if its support has empty intersection with~$S$.
+A set of positive integers is a \emph{feasible support} at size~$n$
+if it is the support of some partition of~$n$.
+For sets~$A$ and~$B$,
+write $A\mathbin\triangle B=(A\setminus B)\cup(B\setminus A)$
+for their symmetric difference.
+All logarithms are natural.
+For an eventually positive function~$g$,
+the notation $f=O(g)$ means that $\abs{f}\le Cg$ eventually for some constant~$C$,
+and $f=o(g)$ means that $f/g\to 0$.
+A subscript in~$O_B$ permits the constant to depend on~$B$.
+We write $f\sim g$ when $f/g\to 1$,
+and $f\asymp g$ when positive constant multiples of~$g$
+bound~$f$ above and below.
+Put
+\begin{equation}
+\label{eq:deficitdefinition}
+M(n)=\max\{\abs{\FF}\colon\FF\subseteq\PP_n\text{ is intersecting}\},
+\qquad
+D(n)=p(n)-M(n).
+\end{equation}
+A \emph{maximum} intersecting family has the largest possible cardinality.
+An \emph{inclusion-maximal} intersecting family has a disjoint pair
+in every proper extension within~$\PP_n$.
+The family of all partitions containing~$1$ has size~$p(n-1)$.
+\citet[Conj.~1.1]{Borg2016} proposed this star as an unrestricted maximum.
+\citet[Prop.~6.1]{PersonSchweser2026} give a four-part construction
+larger than the star at~$n=57$ as discussed in \cref{sec:finite}.
+The estimate of \citet[Prop.~6.5]{PersonSchweser2026} already implies $M(n)\sim p(n)$.
+Our main result determines the order of the deficit~$D(n)$ up to constant factors.
+
+Throughout, set
+\begin{equation}
+\label{eq:constants}
+\alpha=\frac{\pi}{\sqrt6},
+\qquad
+L=\log2,
+\qquad
+A_* =\frac{\pi^2}{8}+\frac{L^2}{2},
+\qquad
+a_* =\sqrt{A_*},
+\qquad
+b_* =\frac{L}{a_*}.
+\end{equation}
+Numerically,
+\[
+2a_*=2.42810795237\ldots,
+\qquad
+b_*=0.57093604910\ldots.
+\]
+
+\begin{theorem}[Sharp order of the deficit]
+\label{thm:deficit}
+As $n\to\infty$,
+\begin{equation}
+\label{eq:deficit}
+D(n)\asymp n^{-9/8}e^{2a_*\sqrt n},
+\qquad
+\log D(n)=2a_*\sqrt n-\frac98\log n+O(1).
+\end{equation}
+For every $n\ge 1$ we also have $D(n)\le e^{2a_*\sqrt n}$.
+\end{theorem}
+
+The logarithmic statement concerns large~$n$ since $D(1)=0$.
+We count all partitions with the same support together.
+Given two disjoint supports,
+an intersecting family must omit one entire class.
+We choose the supports at random so that they have the same distribution
+and opposite weighted-majority scores.
+On the event that the score is close to zero,
+at least half the probability lies on omitted supports.
+To turn this probability into a count,
+we estimate the chance of reaching size~$n$ with the support fixed.
+Three factors then give the power of~$n$ in \cref{eq:deficit}.
+The partition product contributes~$n^{-1/8}$,
+the probability of a bounded score contributes~$n^{-1/4}$,
+and the probability of the prescribed size contributes~$n^{-3/4}$.
+
+\begin{corollary}[Asymptotic size of a largest family]
+\label{cor:size}
+We have
+\[
+M(n)\sim p(n)\sim\frac{1}{4\sqrt3\,n}\exp\brk2{\pi\sqrt{\frac{2n}{3}}}.
+\]
+More precisely,
+\begin{equation}
+\label{eq:relative}
+1-\frac{M(n)}{p(n)}
+\asymp n^{-1/8}e^{-\gamma\sqrt n},
+\qquad
+\gamma=2\alpha-2a_*=0.13699170794\ldots>0.
+\end{equation}
+\end{corollary}
+\begin{proof}
+By \citet[Eq.~(1.41)]{HardyRamanujan1918},
+\begin{equation}
+\label{eq:HR}
+\log p(n)=2\alpha\sqrt n-\log(4\sqrt3\,n)+o(1).
+\end{equation}
+Subtract \cref{eq:HR} from the logarithmic estimate in \cref{eq:deficit}
+and use $A_*<\alpha^2$ from \cref{eq:constants}.
+\end{proof}
+
+\begin{definition}[Weighted majority and an initial core]
+A nonnegative weight sequence~$w=(w_j)_{j\ge 1}$ is
+\emph{finitely supported} if only finitely many weights are nonzero.
+It is \emph{decreasing} if $w_j\ge w_{j+1}$ for every~$j$.
+For a finitely supported decreasing sequence,
+its \emph{positive-prefix length} is the largest~$j$ with $w_j>0$,
+or zero when all weights vanish.
+For any finitely supported nonnegative weights,
+put
+\begin{equation}
+\label{eq:weightedfamily}
+\FF_w(n)=\left\{\lambda\in\PP_n\colon
+2\sum_{j\in\supp(\lambda)}w_j>\sum_{j\ge1}w_j\right\}.
+\end{equation}
+We call \cref{eq:weightedfamily} a \emph{weighted-majority family}.
+The \emph{signed majority score} of a support~$S$
+is $2\sum_{j\in S}w_j-\sum_{j\ge 1}w_j$.
+The rule in \cref{eq:weightedfamily} accepts exactly the supports with positive score.
+A partition is \emph{accepted} if it belongs to the specified family,
+and \emph{rejected} otherwise.
+For an integer~$r\ge 0$,
+put $[r]=\{1,\dots,r\}$,
+with $[0]=\varnothing$.
+The \emph{core trace} of~$\lambda$ on~$[r]$
+is $\supp(\lambda)\cap[r]$.
+A family is \emph{determined by the initial core $[r]$}
+if membership depends only on this trace.
+A \emph{trace rule} specifies a collection of subsets of~$[r]$
+and accepts a partition exactly when its trace belongs to that collection.
+Write~$M_r(n)$ for the largest size of an intersecting family
+determined by the core~$[r]$,
+and put $D_r(n)=p(n)-M_r(n)$.
+The least integer~$r$ with $M_r(n)=M(n)$ is denoted by~$\kappa(n)$.
+\end{definition}
+
+\begin{example}[Support weights in a majority rule]
+\label{ex:majority}
+Take $n=8$ and the weights $(w_1,w_2,w_3,w_4)=(2,1,1,1)$,
+with all later weights zero.
+The total weight is~$5$,
+so acceptance requires support weight greater than~$5/2$.
+The partition $(5,2,1)$ has core trace~$\{1,2\}$ and weight $2+1=3$,
+so it is accepted.
+The partition $(4,3,1)$ has trace~$\{1,3,4\}$ and weight $2+1+1=4$,
+so it is also accepted.
+The partition~$(3,3,2)$ has trace~$\{2,3\}$ and weight $1+1=2$,
+so it is rejected because the two copies of~$3$ contribute only once.
+This is the four-part rule of \citet[Prop.~6.1]{PersonSchweser2026}.
+\end{example}
+
+\begin{theorem}[An explicit profile attaining the sharp order]
+\label{thm:profile}
+For the positive part $[x]_+=\max\{x,\,0\}$ define the weights
+\begin{equation}
+\label{eq:profile}
+w_j^{(n)}=\brk[s]2{-\log\brk1{e^{a_*j/\sqrt n}-1}}_+.
+\end{equation}
+The family~$\FF_{w^{(n)}}(n)$ is intersecting and satisfies
+\[
+p(n)-\abs{\FF_{w^{(n)}}(n)}\asymp n^{-9/8}e^{2a_*\sqrt n}.
+\]
+Its positive weights occur exactly at the indices $j<b_*\sqrt n$.
+\end{theorem}
+
+Thus an initial core of size $b_*\sqrt n+O(1)$
+suffices to attain the sharp order of the deficit.
+We show in \cref{sec:corelaw} that an exact maximum needs a core of size
+at least $b_*\sqrt n-O(n^{1/3})$.
+By \cref{prop:weights} the explicit family can also be enlarged,
+if necessary,
+to one represented by integer weights of odd total.
+
+In \cref{sec:boltzmann} we derive the support counting identity.
+In \cref{sec:upper} we estimate the probability of reaching the prescribed size,
+and in \cref{sec:lower} we pair supports to prove
+\cref{thm:deficit,thm:profile}.
+The common intersection of all maximum families
+and the restrictions on their members are studied in
+\cref{sec:commonmaximum,sec:universal}.
+We determine the core-size law in \cref{sec:corelaw}
+and give finite-core reductions in \cref{sec:compression}.
+The fixed-core optimization and exchange criteria in \cref{sec:fixedcore}
+lead to the finite classifications in \cref{sec:finite}.
+We conclude with open questions in \cref{sec:questions}.
+
+In the proof graph below each arrow points from a result to one that uses it.
+An arrow is omitted when a longer directed path already records the dependence.
+The letters T, L, P, and C denote theorems,
+lemmas,
+propositions,
+and corollaries,
+respectively.
+Each node links to the corresponding statement.
+\begin{center}
+% The linked proof graph is included here so that the manuscript compiles
+% without the original graph-generation scripts or external files.
+\begingroup
+\hypersetup{linkcolor=black}
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.341bp,
+  dep/.style={draw=black!65}, head/.style={fill=black!65},
+  boxnode/.style={draw=black!80,rounded corners=2.27bp},
+  deptext/.style={inner sep=0pt,outer sep=0pt,font=\normalfont\fontsize{12}{14}\selectfont}]
+\path[dep] (30.915,37.386) .. controls (32.902,37.755) and (34.951,38.135) .. (36.983,38.516);
+\path[head] (36.739,39.583) -- (40.003,39.078) -- (37.137,37.432) -- (36.739,39.583);
+\path[dep] (71.787,42.836) .. controls (73.774,42.949) and (75.823,43.068) .. (77.855,43.182);
+\path[head] (77.685,44.266) -- (80.864,43.358) -- (77.810,42.086) -- (77.685,44.266);
+\path[dep] (111.092,50.590) .. controls (114.066,51.998) and (117.262,53.502) .. (120.362,54.961);
+\path[head] (119.868,55.937) -- (123.160,56.278) -- (120.799,53.962) -- (119.868,55.937);
+\path[dep] (151.521,50.000) .. controls (154.711,51.549) and (158.174,53.230) .. (161.512,54.853);
+\path[head] (161.012,55.824) -- (164.299,56.204) -- (161.966,53.860) -- (161.012,55.824);
+\path[dep] (153.530,62.982) .. controls (155.517,62.982) and (157.566,62.982) .. (159.599,62.982);
+\path[head] (159.485,64.078) -- (162.607,62.982) -- (159.485,61.892) -- (159.485,64.078);
+\path[dep] (30.875,33.549) .. controls (60.598,31.471) and (126.947,26.833) .. (159.502,24.557);
+\path[head] (159.406,25.658) -- (162.443,24.353) -- (159.252,23.478) -- (159.406,25.658);
+\path[dep] (194.402,23.461) .. controls (196.389,23.490) and (198.438,23.518) .. (200.470,23.547);
+\path[head] (200.340,24.636) -- (203.479,23.592) -- (200.374,22.451) -- (200.340,24.636);
+\path[dep] (276.146,20.089) .. controls (278.689,19.363) and (281.340,18.608) .. (283.923,17.864);
+\path[head] (284.116,18.948) -- (286.818,17.041) -- (283.514,16.848) -- (284.116,18.948);
+\path[dep] (186.670,109.423) .. controls (192.943,103.956) and (202.060,96.014) .. (209.031,89.935);
+\path[head] (209.593,90.900) -- (211.228,88.022) -- (208.157,89.248) -- (209.593,90.900);
+\path[dep] (193.278,69.334) .. controls (195.986,70.572) and (198.858,71.883) .. (201.662,73.166);
+\path[head] (201.083,74.103) -- (204.382,74.409) -- (201.992,72.116) -- (201.083,74.103);
+\path[dep] (194.402,81.147) .. controls (196.389,81.147) and (198.438,81.147) .. (200.470,81.147);
+\path[head] (200.357,82.243) -- (203.479,81.147) -- (200.357,80.057) -- (200.357,82.243);
+\path[dep] (274.579,49.455) .. controls (277.553,50.862) and (280.749,52.367) .. (283.849,53.826);
+\path[head] (283.355,54.802) -- (286.647,55.143) -- (284.286,52.827) -- (283.355,54.802);
+\path[dep] (357.889,61.847) .. controls (359.876,61.847) and (361.925,61.847) .. (363.957,61.847);
+\path[head] (363.844,62.942) -- (366.966,61.847) -- (363.844,60.757) -- (363.844,62.942);
+\path[dep] (397.194,58.197) .. controls (400.106,57.402) and (403.223,56.556) .. (406.260,55.733);
+\path[head] (406.481,56.806) -- (409.206,54.933) -- (405.908,54.700) -- (406.481,56.806);
+\path[dep] (396.973,65.627) .. controls (400.021,66.502) and (403.308,67.438) .. (406.492,68.347);
+\path[head] (406.038,69.357) -- (409.342,69.164) -- (406.640,67.251) -- (406.038,69.357);
+\path[dep] (194.402,115.775) .. controls (196.389,115.775) and (198.438,115.775) .. (200.470,115.775);
+\path[head] (200.357,116.870) -- (203.479,115.775) -- (200.357,114.685) -- (200.357,116.870);
+\path[dep] (235.274,115.775) .. controls (237.261,115.775) and (239.310,115.775) .. (241.342,115.775);
+\path[head] (241.229,116.870) -- (244.351,115.775) -- (241.229,114.685) -- (241.229,116.870);
+\path[dep] (276.146,115.775) .. controls (278.132,115.775) and (280.182,115.775) .. (282.214,115.775);
+\path[head] (282.100,116.870) -- (285.223,115.775) -- (282.100,114.685) -- (282.100,116.870);
+\path[dep] (233.043,140.338) .. controls (237.085,142.358) and (241.575,144.601) .. (245.713,146.673);
+\path[head] (245.043,147.558) -- (248.324,147.973) -- (246.020,145.600) -- (245.043,147.558);
+\path[dep] (30.915,60.144) .. controls (32.902,60.144) and (34.951,60.144) .. (36.983,60.144);
+\path[head] (36.870,61.239) -- (39.992,60.144) -- (36.870,59.054) -- (36.870,61.239);
+\path[dep] (234.150,122.127) .. controls (236.858,123.364) and (239.730,124.676) .. (242.534,125.959);
+\path[head] (241.955,126.895) -- (245.253,127.202) -- (242.863,124.909) -- (241.955,126.895);
+\path[dep] (235.274,133.940) .. controls (237.261,133.940) and (239.310,133.940) .. (241.342,133.940);
+\path[head] (241.229,135.036) -- (244.351,133.940) -- (241.229,132.850) -- (241.229,135.036);
+\path[dep] (234.150,109.423) .. controls (236.858,108.185) and (239.730,106.874) .. (242.534,105.591);
+\path[head] (242.863,106.641) -- (245.253,104.348) -- (241.955,104.654) -- (242.863,106.641);
+\path[dep] (194.402,62.341) .. controls (196.389,62.256) and (198.438,62.165) .. (200.470,62.079);
+\path[head] (200.408,63.175) -- (203.479,61.949) -- (200.311,60.990) -- (200.408,63.175);
+\path[dep] (153.530,43.466) .. controls (155.517,43.437) and (157.566,43.409) .. (159.599,43.381);
+\path[head] (159.502,44.476) -- (162.607,43.335) -- (159.468,42.291) -- (159.502,44.476);
+\path[dep] (112.658,62.982) .. controls (114.645,62.982) and (116.695,62.982) .. (118.727,62.982);
+\path[head] (118.613,64.078) -- (121.735,62.982) -- (118.613,61.892) -- (118.613,64.078);
+\path[dep] (149.000,50.045) .. controls (150.533,51.220) and (152.009,52.514) .. (153.269,53.899) .. controls (159.508,60.746) and (157.067,65.389) .. (163.487,72.065) .. controls (163.544,72.127) and (163.601,72.184) .. (163.663,72.241);
+\path[head] (162.812,72.950) -- (165.883,74.176) -- (164.248,71.304) -- (162.812,72.950);
+\path[dep] (152.406,69.334) .. controls (155.114,70.572) and (157.986,71.883) .. (160.791,73.166);
+\path[head] (160.212,74.103) -- (163.510,74.409) -- (161.120,72.116) -- (160.212,74.103);
+\path[dep] (235.274,61.279) .. controls (237.261,61.279) and (239.310,61.279) .. (241.342,61.279);
+\path[head] (241.229,62.375) -- (244.351,61.279) -- (241.229,60.189) -- (241.229,62.375);
+\path[dep] (150.862,37.329) .. controls (154.563,35.428) and (158.668,33.316) .. (162.550,31.318);
+\path[head] (162.993,32.317) -- (165.270,29.916) -- (161.994,30.376) -- (162.993,32.317);
+\path[dep] (190.621,56.613) .. controls (191.848,55.756) and (193.051,54.847) .. (194.141,53.899) .. controls (201.214,47.763) and (207.918,39.504) .. (212.596,33.191);
+\path[head] (213.390,33.952) -- (214.344,30.784) -- (211.625,32.669) -- (213.390,33.952);
+\path[dep] (235.274,24.029) .. controls (237.261,24.057) and (239.310,24.086) .. (241.342,24.114);
+\path[head] (241.212,25.204) -- (244.351,24.160) -- (241.246,23.019) -- (241.212,25.204);
+\path[dep] (276.146,27.600) .. controls (278.132,28.025) and (280.182,28.462) .. (282.214,28.900);
+\path[head] (281.958,29.961) -- (285.240,29.547) -- (282.418,27.827) -- (281.958,29.961);
+\path[dep] (317.017,32.896) .. controls (319.004,32.896) and (321.053,32.896) .. (323.086,32.896);
+\path[head] (322.972,33.992) -- (326.094,32.896) -- (322.972,31.806) -- (322.972,33.992);
+\path[dep] (234.598,17.461) .. controls (236.988,16.400) and (239.497,15.293) .. (241.961,14.197);
+\path[head] (242.336,15.230) -- (244.748,12.965) -- (241.450,13.232) -- (242.336,15.230);
+\path[dep] (235.274,80.506) .. controls (237.261,80.421) and (239.310,80.330) .. (241.342,80.245);
+\path[head] (241.280,81.340) -- (244.351,80.114) -- (241.183,79.155) -- (241.280,81.340);
+\path[dep] (275.470,73.092) .. controls (277.860,72.031) and (280.369,70.924) .. (282.833,69.828);
+\path[head] (283.207,70.861) -- (285.620,68.596) -- (282.322,68.863) -- (283.207,70.861);
+\path[dep] (317.017,61.847) .. controls (319.004,61.847) and (321.053,61.847) .. (323.086,61.847);
+\path[head] (322.972,62.942) -- (326.094,61.847) -- (322.972,60.757) -- (322.972,62.942);
+\path[dep] (193.278,122.127) .. controls (195.986,123.364) and (198.858,124.676) .. (201.662,125.959);
+\path[head] (201.083,126.895) -- (204.382,127.202) -- (201.992,124.909) -- (201.083,126.895);
+\draw[boxnode,fill=black!10] (245.231,103.740) rectangle (275.884,91.479);
+\node[deptext] at (260.558,97.610) {\hyperref[thm:trade]{\scalebox{.56767}{T10.4}}};
+\draw[boxnode,fill=black!10] (245.231,140.071) rectangle (275.884,127.809);
+\node[deptext] at (260.558,133.940) {\hyperref[thm:sixtransitions]{\scalebox{.56767}{T10.3}}};
+\draw[boxnode,fill=black!10] (40.872,66.275) rectangle (71.526,54.013);
+\node[deptext] at (56.199,60.144) {\hyperref[thm:smalln]{\scalebox{.56767}{T10.2}}};
+\draw[boxnode,fill=white] (0.000,66.275) rectangle (30.654,54.013);
+\node[deptext] at (15.327,60.144) {\hyperref[lem:matching]{\scalebox{.56767}{L10.1}}};
+\draw[draw=black!80,fill=white] (260.558,153.808) ellipse [x radius=15.327bp, y radius=8.092bp];
+\node[deptext] at (260.558,153.808) {\hyperref[cor:closest]{\scalebox{.56767}{C9.7}}};
+\draw[boxnode,fill=black!10] (286.102,121.906) rectangle (316.756,109.644);
+\node[deptext] at (301.429,115.775) {\hyperref[thm:fixedstability]{\scalebox{.56767}{T9.6}}};
+\draw[boxnode,fill=black!10] (204.359,140.071) rectangle (235.013,127.809);
+\node[deptext] at (219.686,133.940) {\hyperref[thm:exchanges]{\scalebox{.56767}{T9.4}}};
+\draw[boxnode,fill=white] (204.359,121.906) rectangle (235.013,109.644);
+\node[deptext] at (219.686,115.775) {\hyperref[lem:complementbound]{\scalebox{.56767}{L9.2}}};
+\draw[boxnode,fill=black!10] (245.231,121.906) rectangle (275.884,109.644);
+\node[deptext] at (260.558,115.775) {\hyperref[thm:fixedcore]{\scalebox{.56767}{T9.1}}};
+\draw[boxnode,fill=black!4] (0.000,84.440) rectangle (30.654,72.178);
+\node[deptext] at (15.327,78.309) {\hyperref[prop:weightedprefix]{\scalebox{.56767}{P8.9}}};
+\draw[boxnode,fill=black!4] (0.000,102.605) rectangle (30.654,90.343);
+\node[deptext] at (15.327,96.474) {\hyperref[prop:weights]{\scalebox{.56767}{P8.8}}};
+\draw[draw=black!80,fill=white] (424.045,73.200) ellipse [x radius=15.327bp, y radius=8.092bp];
+\node[deptext] at (424.045,73.200) {\hyperref[cor:twovalues]{\scalebox{.56767}{C8.7}}};
+\draw[draw=black!80,fill=white] (424.045,51.061) ellipse [x radius=15.327bp, y radius=8.092bp];
+\node[deptext] at (424.045,51.061) {\hyperref[cor:noone]{\scalebox{.56767}{C8.6}}};
+\draw[draw=black!80,fill=white] (383.173,61.847) ellipse [x radius=15.327bp, y radius=8.092bp];
+\node[deptext] at (383.173,61.847) {\hyperref[cor:higherintersection]{\scalebox{.56767}{C8.5}}};
+\draw[boxnode,fill=black!4] (326.974,67.978) rectangle (357.628,55.716);
+\node[deptext] at (342.301,61.847) {\hyperref[prop:refinement]{\scalebox{.56767}{P8.4}}};
+\draw[boxnode,fill=white] (245.231,49.245) rectangle (275.884,36.983);
+\node[deptext] at (260.558,43.114) {\hyperref[lem:splitting]{\scalebox{.56767}{L8.2}}};
+\draw[boxnode,fill=black!10] (286.102,67.978) rectangle (316.756,55.716);
+\node[deptext] at (301.429,61.847) {\hyperref[thm:coreupper]{\scalebox{.56767}{T8.1}}};
+\draw[boxnode,fill=black!4] (245.231,85.575) rectangle (275.884,73.314);
+\node[deptext] at (260.558,79.444) {\hyperref[prop:quantitativecore]{\scalebox{.56767}{P7.3}}};
+\draw[boxnode,fill=white] (163.487,121.906) rectangle (194.141,109.644);
+\node[deptext] at (178.814,115.775) {\hyperref[lem:realization]{\scalebox{.56767}{L7.2}}};
+\draw[boxnode,fill=black!10] (204.359,87.278) rectangle (235.013,75.017);
+\node[deptext] at (219.686,81.147) {\hyperref[thm:corelaw]{\scalebox{.56767}{T7.1}}};
+\draw[boxnode,fill=black!10] (245.231,12.347) rectangle (275.884,0.085);
+\node[deptext] at (260.558,6.216) {\hyperref[thm:prefixdensity]{\scalebox{.56767}{T6.7}}};
+\draw[draw=black!80,fill=white] (301.429,13.028) ellipse [x radius=15.327bp, y radius=8.092bp];
+\node[deptext] at (301.429,13.028) {\hyperref[cor:endpointrigidity]{\scalebox{.56767}{C6.6}}};
+\draw[draw=black!80,fill=white] (342.301,32.896) ellipse [x radius=15.327bp, y radius=8.092bp];
+\node[deptext] at (342.301,32.896) {\hyperref[cor:commoninner]{\scalebox{.56767}{C6.5}}};
+\draw[boxnode,fill=black!10] (286.102,39.027) rectangle (316.756,26.765);
+\node[deptext] at (301.429,32.896) {\hyperref[thm:universalsupport]{\scalebox{.56767}{T6.4}}};
+\draw[boxnode,fill=black!10] (245.231,30.512) rectangle (275.884,18.250);
+\node[deptext] at (260.558,24.381) {\hyperref[thm:jointsupport]{\scalebox{.56767}{T6.3}}};
+\draw[boxnode,fill=white] (163.487,29.376) rectangle (194.141,17.115);
+\node[deptext] at (178.814,23.246) {\hyperref[lem:uniformsaddle]{\scalebox{.56767}{L6.2}}};
+\draw[boxnode,fill=black!10] (204.359,29.944) rectangle (235.013,17.683);
+\node[deptext] at (219.686,23.813) {\hyperref[thm:entropyconstraint]{\scalebox{.56767}{T6.1}}};
+\draw[boxnode,fill=black!10] (245.231,67.410) rectangle (275.884,55.148);
+\node[deptext] at (260.558,61.279) {\hyperref[thm:commonmaximum]{\scalebox{.56767}{T5.1}}};
+\draw[boxnode,fill=white] (81.744,50.380) rectangle (112.397,38.118);
+\node[deptext] at (97.070,44.249) {\hyperref[lem:centralscore]{\scalebox{.56767}{L4.2}}};
+\draw[boxnode,fill=black!4] (122.615,69.113) rectangle (153.269,56.851);
+\node[deptext] at (137.942,62.982) {\hyperref[prop:pairtest]{\scalebox{.56767}{P4.1}}};
+\draw[boxnode,fill=white] (40.872,48.109) rectangle (71.526,35.848);
+\node[deptext] at (56.199,41.979) {\hyperref[lem:moments]{\scalebox{.56767}{L3.3}}};
+\draw[boxnode,fill=white] (0.000,40.730) rectangle (30.654,28.468);
+\node[deptext] at (15.327,34.599) {\hyperref[lem:countcompletion]{\scalebox{.56767}{L3.1}}};
+\draw[draw=black!80,fill=white] (178.814,43.114) ellipse [x radius=15.327bp, y radius=8.092bp];
+\node[deptext] at (178.814,43.114) {\hyperref[cor:weightshape]{\scalebox{.56767}{C2.3}}};
+\draw[boxnode,fill=white] (122.615,49.812) rectangle (153.269,37.551);
+\node[deptext] at (137.942,43.682) {\hyperref[lem:riemann]{\scalebox{.56767}{L2.2}}};
+\draw[boxnode,fill=white] (81.744,69.113) rectangle (112.397,56.851);
+\node[deptext] at (97.070,62.982) {\hyperref[lem:upper]{\scalebox{.56767}{L2.1}}};
+\draw[boxnode,fill=black!10] (163.487,87.278) rectangle (194.141,75.017);
+\node[deptext] at (178.814,81.147) {\hyperref[thm:profile]{\scalebox{.56767}{T1.5}}};
+\draw[draw=black!80,fill=white] (219.686,61.279) ellipse [x radius=15.327bp, y radius=8.092bp];
+\node[deptext] at (219.686,61.279) {\hyperref[cor:size]{\scalebox{.56767}{C1.2}}};
+\draw[boxnode,fill=black!10] (163.487,69.113) rectangle (194.141,56.851);
+\node[deptext] at (178.814,62.982) {\hyperref[thm:deficit]{\scalebox{.56767}{T1.1}}};
+\end{tikzpicture}
+\endgroup
+\end{center}
+
+
+
+
+\section{Counting partitions by their supports}
+\label{sec:boltzmann}
+
+The choice of distinct parts and the choice of multiplicities play different
+roles in this problem.
+Only the first affects intersection.
+We change the probabilities of presence on an initial interval
+and leave the conditional multiplicities alone.
+This gives an exact count for every collection of supports.
+
+Write $h=\sqrt n$ throughout the asymptotic arguments.
+For a parameter~$t>0$ set $q=e^{-t}$ and $p_j=q^j$.
+The indicator of an event~$E$ is written~$\one_E$.
+Use the partition product
+\begin{equation}
+\label{eq:partitionproduct}
+Z(q)
+=\prod_{j\ge 1}(1-q^j)^{-1}.
+\end{equation}
+Under the randomization of \citet[Prop.~4.1]{Fristedt1993}
+a partition~$\lambda$ has probability $q^{\abs{\lambda}}/Z(q)$.
+Its multiplicities~$m_j(\lambda)$ are independent with
+\begin{equation}
+\label{eq:geometriclaw}
+\Prob_q(m_j=k)
+=(1-p_j)p_j^k
+\qquad\text{for integers $k\ge 0$}.
+\end{equation}
+Thus the indicators $I_j=\one_{\{j\in\supp(\lambda)\}}$
+are independent with means~$p_j$.
+Conditional on the support~$S$,
+each value in~$S$ occurs once and then has an independent number
+of extra copies with the law in \cref{eq:geometriclaw}.
+
+For an integer~$r\ge 0$ let~$Q$ be the law of a random support~$S$
+with independent indicators of means
+\[
+\pi_j=
+\begin{cases}
+1/2,&j\le r,
+\\
+p_j,&j>r.
+\end{cases}
+\]
+The sum of these probabilities is finite,
+so the support is almost surely finite.
+Write $\EE$ and $\Var$ for expectation and variance,
+specifying the law by a subscript when needed.
+Set
+\begin{align}
+u_j&=\log\frac{p_j}{1-p_j}
+=-\log(e^{tj}-1),
+&
+H(S)&=\sum_{j\le r}u_j(2I_j-1),
+\label{eq:score}
+\\
+B_r(t)&=\prod_{j\le r}2\sqrt{p_j(1-p_j)},
+&
+W_r(t)&=e^{nt}Z(e^{-t})B_r(t).
+\label{eq:coreenergy}
+\end{align}
+For each finite support~$S$ define the conditional probability
+\begin{equation}
+\label{eq:conditionalsize}
+P_S=\Prob\brk2{\sum_{j\in S}j(1+G_j)=n},
+\end{equation}
+where the independent variables~$G_j$ have the laws in \cref{eq:geometriclaw}.
+In particular,
+an infeasible support has $P_S=0$.
+
+\begin{lemma}[Counting support classes]
+\label{lem:upper}
+For any collection~$\mathcal D$ of finite supports,
+\begin{equation}
+\label{eq:likelihood}
+\abs{\{\lambda\in\PP_n\colon\supp(\lambda)\in\mathcal D\}}
+=W_r(t)\,\EE_Q\brk[s]1{e^{H(S)/2}P_S\one_{\{S\in\mathcal D\}}}.
+\end{equation}
+When $tr\le L$,
+the rule accepting exactly the supports with $H(S)>0$ is intersecting
+and its deficit is at most~$W_r(t)$.
+\end{lemma}
+\begin{proof}
+At each $j\le r$ the ratio of the original support probability
+to the fair coin probability is
+\[
+2p_j^{I_j}(1-p_j)^{1-I_j}
+=2\sqrt{p_j(1-p_j)}\,e^{u_j(2I_j-1)/2}.
+\]
+By \cref{eq:score,eq:coreenergy} the product of these ratios is
+$B_r(t)e^{H(S)/2}$.
+It converts~$Q$ to the original support law.
+Multiplying by~$P_S$ then selects size~$n$,
+where each partition has probability $e^{-nt}/Z(e^{-t})$.
+This proves \cref{eq:likelihood}.
+If $tr\le L$ then all the weights used are nonnegative,
+so the scores of two disjoint supports sum to at most zero.
+On the rejected supports we have $e^{H/2}P_S\le 1$.
+\end{proof}
+
+The largest initial interval with positive weights is
+\begin{equation}
+\label{eq:active}
+J_t=\{j\ge 1\colon tj<L\}.
+\end{equation}
+Choosing each value in \cref{eq:active} with probability~$1/2$
+has two advantages.
+It permits disjoint supports with identical marginal laws,
+since all remaining probabilities are at most one half.
+It also minimizes the bound in \cref{lem:upper} among the available prefixes
+because each factor in~$B_r(t)$ is at most one.
+The same weights minimize the exponential moment of minus half the score
+under the original law.
+For a presence probability~$p$ the function
+$(1-p)e^{u/2}+pe^{-u/2}$ on $u\ge 0$
+has its minimum at $u=[\log(p/(1-p))]_+$.
+
+
+
+\subsection{The product and the mean}
+\label{sec:productmean}
+
+We need the leading term and the logarithmic correction to~$\log W_r(t)$.
+The calculation also identifies the choice of~$t$ that centers the size.
+For $x>0$ set $f(x)=-\log(1-e^{-x})$ and define
+\begin{equation}
+\label{eq:tailintegrals}
+K(z)=\int_z^\infty f(x)\dd x,
+\qquad
+J(z)=\int_z^\infty\frac{x}{e^x-1}\dd x
+\qquad\text{for $z\ge 0$}.
+\end{equation}
+Integration by parts in \cref{eq:tailintegrals}
+gives $J(z)=K(z)+zf(z)$ for $z>0$.
+By the integral and reflection identities of
+\citet[Eqs.~(2.1) and~(3.3)]{Maximon2003},
+the substitution $y=e^{-x}$ gives $K(z)=\operatorname{Li}_2(e^{-z})$.
+Taking the values at~$1$ and~$1/2$ gives
+\begin{equation}
+\label{eq:dilogintegrals}
+K(0)=J(0)=\alpha^2,
+\qquad
+K(L)=\frac{\alpha^2-L^2}{2}.
+\end{equation}
+Put
+\begin{align}
+C(z)&=\frac{\alpha^2+K(z)}2+Lz-\frac{z^2}4,
+&
+A(z)&=\frac{\alpha^2+J(z)}2+\frac{z^2}4,
+\label{eq:corefunctions}
+\\
+g(z)&=C'(z)
+=\log\brk1{2\sqrt{e^{-z}(1-e^{-z})}},
+&
+A(z)&=C(z)-zg(z)
+\qquad\text{for $z>0$}.
+\label{eq:Az}
+\end{align}
+At the endpoints we have
+\begin{equation}
+\label{eq:coreendpoint}
+A(0)=C(0)=\alpha^2,
+\qquad
+A(L)=C(L)=A_*,
+\qquad
+g(L)=g'(L)=0,\quad g''(L)=-1.
+\end{equation}
+
+The first omitted index~$r+1$ controls both the error in the product
+and the width needed for the score estimate in \cref{sec:lower}.
+For $t\asymp h^{-1}$ and $0\le r\le L/t$ put
+\begin{equation}
+\label{eq:scorewidth}
+\omega=1+\log\frac1{t(r+1)}.
+\end{equation}
+We have $\omega\ge 1$ for large~$n$ since $t(r+1)\le L+t<1$,
+and $\omega=O(1)$ when $r\asymp h$.
+
+\begin{lemma}[Product and size estimates]
+\label{lem:riemann}
+In the range of \cref{eq:scorewidth},
+write $z=tr$ and let $M_S=\sum_{j\in S}j/(1-p_j)$
+be the conditional mean size in \cref{eq:conditionalsize}.
+Uniformly in this range,
+\begin{align}
+\log W_r(t)
+&=nt+\frac{C(z)}t-\frac14\log h+O(\omega),
+\label{eq:restrictedriemann}
+\\
+\EE_Q M_S
+&=\frac{A(z)}{t^2}+O(h).
+\label{eq:coremean}
+\end{align}
+For $r=\abs{J_t}$ and every $t>0$ we also have
+\begin{equation}
+\label{eq:upper}
+W_r(t)\le\exp\brk1{nt+\frac{A_*}t}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \cref{eq:partitionproduct,eq:coreenergy} the log factor of~$ZB_r$
+at each $j\le r$
+is $L+(f(tj)-tj)/2$.
+The mean multiplicity at the same coordinate is $1/(2(1-p_j))$,
+half the conditional mean given presence.
+Writing $U(t)=\sum_{j\ge 1}j/(e^{tj}-1)$ gives the parallel identities
+\begin{align*}
+\log W_r(t)-nt
+&=\frac12\log Z(e^{-t})
++\frac12\sum_{j>r}f(tj)+rL-\frac{tr(r+1)}4,
+\\
+\EE_Q M_S
+&=\frac12 U(t)+\frac12\sum_{j>r}\frac{j}{e^{tj}-1}
++\frac{r(r+1)}4.
+\end{align*}
+The transformation in
+\citet[Eqs.~(1.42)--(1.43)]{HardyRamanujan1918}
+at $q=e^{-t}$ gives
+\begin{equation}
+\label{eq:riemann}
+\log Z(e^{-t})
+=\frac{\alpha^2}t+\frac12\log t+O(1),
+\end{equation}
+since the transformed product at $e^{-4\pi^2/t}$ tends to one.
+The difference between $K(z)/t$ and the tail sum of~$f$
+lies between zero and $t^{-1}\int_z^{z+t}f(x)\dd x$.
+This average is $O(\omega)$ since $f(x)=\log(1/x)+O(1)$ near zero
+and $t(r+u)\ge t(r+1)u$ for $0<u\le 1$.
+The function $x/(e^x-1)$ decreases from one to zero,
+so the same comparison gives
+\begin{equation}
+\label{eq:geometricmean}
+\sum_{j>r}\frac{j}{e^{tj}-1}
+=\frac{J(z)}{t^2}+O(t^{-1}),
+\qquad
+U(t)=\frac{\alpha^2}{t^2}+O(t^{-1}).
+\end{equation}
+Substitution proves both estimates by \cref{eq:corefunctions}.
+
+For the full positive prefix the log factors are values at~$tj$
+of the decreasing continuous function
+\[
+F(x)=
+\begin{cases}
+L+(f(x)-x)/2,&0<x<L,
+\\
+f(x),&x\ge L.
+\end{cases}
+\]
+Its integral is $C(L)=A_*$.
+Comparison with the integral gives \cref{eq:upper}.
+\end{proof}
+
+\begin{corollary}[Size of the explicit weights]
+\label{cor:weightshape}
+The positive part of the profile in \cref{eq:profile}
+is strictly decreasing and convex as a function of~$j$.
+It satisfies
+\[
+\sum_{j\ge 1}w_j^{(n)}
+\sim\frac{\pi^2}{12a_*}\sqrt n,
+\qquad
+w_1^{(n)}
+=\frac12\log n-\log a_*+o(1).
+\]
+\end{corollary}
+\begin{proof}
+The positive weights sample the decreasing strictly convex function
+$f(x)-x$ with mesh $a_*/h$ on $(0,L)$.
+Its integral is
+$K(0)-K(L)-L^2/2=\pi^2/12$ by \cref{eq:dilogintegrals}.
+The integrable logarithmic singularity permits the Riemann sum,
+and $e^{a_*/h}-1\sim a_*/h$ gives the first weight.
+\end{proof}
+
+
+
+
+\section{Reaching the prescribed size without changing the support}
+\label{sec:upper}
+
+We now estimate the factor~$P_S$ in \cref{eq:likelihood}.
+The size fluctuates on the scale~$h^{3/2}$.
+A normal approximation gives enough information on intervals of length~$Ch$.
+To pass from an interval to one integer,
+we count the ways to add one or two extra copies of allowed parts.
+
+We use the Berry--Esseen inequality for independent summands,
+in the form of \citet[Eq.~(29)]{Esseen1942}
+and \citet[Thm.~3.6]{ChenGoldsteinShao2011}.
+For independent summands~$X_i$ with finite third absolute moments
+and total variance~$\sigma^2>0$,
+the error in replacing any interval probability by that of the normal law
+with the same mean and variance is at most
+\begin{equation}
+\label{eq:berry}
+\frac{C}{\sigma^3}\sum_i\EE\abs{X_i-\EE X_i}^3
+\end{equation}
+for an absolute constant~$C$.
+For countable sums below we apply the bound to partial sums
+and pass to the limit at continuity points,
+then use one-sided limits for interval endpoints.
+The means and variances converge and the third moment sums are finite.
+
+We use the following consequence twice.
+Suppose the variance is comparable to~$mv^2$
+and the sum of third absolute centered moments is $O(mv^3)$,
+where the scale~$v$ may vary with~$m$.
+Then the error in \cref{eq:berry} is $O(m^{-1/2})$.
+Every interval of length~$Kv$ for fixed~$K$ has probability $O_K(m^{-1/2})$.
+If one endpoint is within a bounded number of standard deviations of the mean,
+the probability is also at least $cK/\sqrt m$ for sufficiently large fixed~$K$
+and then sufficiently large~$m$.
+Indeed the standardized length is comparable to~$K/\sqrt m$.
+Once this length is at most one,
+the normal density on the interval has a positive lower bound independent
+of~$K$.
+Choosing~$K$ large makes the normal mass dominate the error.
+
+
+
+\subsection{One size from a short interval}
+\label{sec:completion}
+
+\begin{lemma}[Probability of a prescribed size]
+\label{lem:countcompletion}
+Suppose $t\asymp h^{-1}$.
+For a set~$T$ of positive integers and a deterministic integer~$s$
+let
+\[
+X=s+\sum_{j\in T}jG_j,
+\]
+with independent geometric variables as in \cref{eq:geometriclaw}.
+Fix positive constants~$c$ and~$D$.
+Assume that $\abs{T\cap[\lfloor Dh\rfloor]}\ge ch$.
+Then
+\begin{equation}
+\label{eq:localupper}
+\sup_{m\in\mathbb Z}\Prob(X=m)=O(h^{-3/2}).
+\end{equation}
+Fix also constants $A>0$ and $\ell>0$.
+There exists a constant~$R>\ell$ such that if
+$\abs{n-\EE X}\le Ah^{3/2}$
+and every integer~$d$ in $[\ell h,Rh]$
+has at least~$\delta h$ representations $d=i+j$ with $i<j$ in~$T$,
+for some fixed $\delta>0$,
+then
+\begin{equation}
+\label{eq:locallower}
+\Prob(X=n)\asymp h^{-3/2}.
+\end{equation}
+The estimates are uniform in~$T$ and~$s$.
+The choice of~$R$ is independent of~$\delta$.
+\end{lemma}
+\begin{proof}
+Write $\sigma^2=\Var X$.
+From the geometric law,
+\begin{align}
+\sigma^2
+&=\sum_{j\in T}\frac{j^2p_j}{(1-p_j)^2}
+\asymp h^3,
+\label{eq:geometricvariance}
+\\
+\sum_{j\in T}j^3\EE\abs{G_j-\EE G_j}^3
+&\le C\sum_{j\ge 1}\frac{j^3p_j}{(1-p_j)^3}
+=O(h^4).
+\label{eq:geometricthird}
+\end{align}
+Indeed,
+the first sum has at least~$ch$ terms of order~$h^2$.
+For the second use $\EE G_j^3=p_j(1+4p_j+p_j^2)/(1-p_j)^3$.
+Both upper bounds follow by summing the functions
+$x^k e^{-x}/(1-e^{-x})^k$ at $x=tj$ for $k=2,3$,
+with the factor~$t^{-k}$ restored.
+These functions are bounded near zero and decay exponentially at infinity.
+Thus \cref{eq:geometricvariance,eq:geometricthird} allow us to use
+the interval estimates following \cref{eq:berry} with $m=h$ and $v=h$.
+
+For the upper bound,
+fix an integer~$m$ and start with any multiplicity vector giving $X=m$.
+Increase~$G_j$ by one for any allowed $j\le Dh$.
+The new size determines~$j$ by subtraction of~$m$,
+so all these images are distinct.
+Each image has probability $q^j$ times the original probability,
+with $q^j\ge e^{-tDh}$.
+Hence
+\[
+ch\,e^{-tDh}\Prob(X=m)
+\le\Prob(m<X\le m+Dh)
+=O(h^{-1/2})
+\]
+by the normal density bound and \cref{eq:geometricvariance,eq:berry}.
+
+For the lower bound,
+choose~$R$ so large that
+\begin{equation}
+\label{eq:goodmass}
+\Prob(n-Rh\le X\le n-\ell h)\ge c_1 h^{-1/2}
+\end{equation}
+for some $c_1>0$ and all large~$n$.
+Indeed the endpoint $n-\ell h$ is within a bounded number of standard
+deviations of the mean.
+Use the interval lower bound with length $(R-\ell)h$.
+This choice depends only on the moment bounds and the permitted distance
+from the mean.
+
+From each multiplicity vector counted in \cref{eq:goodmass}
+add one copy of each summand in a representation of $d=n-X$.
+There are at least~$\delta h$ choices,
+each multiplying the probability by at least~$e^{-tRh}$.
+A given image of size~$n$ has at most~$(Rh)^2$ preimages with marked choices,
+since the two added values determine the original configuration.
+Consequently
+\[
+(Rh)^2\Prob(X=n)
+\ge\delta h\,e^{-tRh}c_1 h^{-1/2}.
+\]
+Together with \cref{eq:localupper} this proves \cref{eq:locallower}.
+\end{proof}
+
+\begin{example}[Adding copies within a support]
+\label{ex:completion}
+The partition $(5,4,3,2,1)$ has size~$15$.
+To reach size~$21$ while retaining its support,
+we can append either the pair~$(1,5)$ or the pair~$(2,4)$.
+Both choices multiply the conditional probability by~$q^6$.
+For any support disjoint from the original one,
+both new partitions are still disjoint from it.
+\end{example}
+
+
+
+\subsection{Typical supports}
+\label{sec:concentration}
+
+\begin{lemma}[Conditional size on a random support]
+\label{lem:moments}
+Let $t\asymp h^{-1}$ and $0\le r\le L/t$.
+For each fixed $A>0$,
+outside a set of supports of $Q$-probability at most~$e^{-c_A h}$
+for some $c_A>0$,
+we have
+\begin{equation}
+\label{eq:conditionallocal}
+P_S=O(h^{-3/2}),
+\qquad
+P_S\asymp h^{-3/2}
+\quad\text{if $\abs{M_S-n}\le Ah^{3/2}$}.
+\end{equation}
+Moreover,
+the variance of any fixed subsum of $M_S=\sum_{j\ge 1}jI_j/(1-p_j)$
+is $O(h^3)$.
+\end{lemma}
+\begin{proof}
+First use the lower bound $\pi_j\ge\min\{1/2,e^{-th}\}$ for $j\le h$.
+Except with exponentially small probability,
+the set~$S$ contains at least~$ch$ values up to~$h$
+for some fixed $c>0$.
+With this~$c$ choose~$R$ from \cref{lem:countcompletion}
+for $D=\ell=1$ and the given~$A$.
+For any fixed integer $h\le d\le Rh$,
+the $\lfloor(d-1)/2\rfloor$ pairs $i<j$ with $i+j=d$
+are disjoint as sets of values.
+Their inclusion events are therefore independent,
+each with probability at least $\min\{1/2,e^{-tRh}\}^2$.
+Hence at least~$\delta_R h$ pairs occur except with exponentially small
+probability.
+For both assertions one can use
+$\Prob(Y\le m/2)\le e^{m/2}\EE e^{-Y}\le e^{-(1/2-e^{-1})m}$
+for a sum~$Y$ of independent indicators of total mean~$m$.
+A union bound covers all the required~$d$.
+
+Applying \cref{lem:countcompletion} with $T=S$ and $s=\sum_{j\in S}j$
+proves \cref{eq:conditionallocal}.
+Finally,
+independence and $\pi_j\le p_j$ bound every subsum variance by
+\[
+\sum_{j\ge 1}\frac{j^2\pi_j(1-\pi_j)}{(1-p_j)^2}
+\le\sum_{j\ge 1}\frac{j^2p_j}{(1-p_j)^2}
+=O(h^3)
+\]
+as in \cref{eq:geometricvariance}.
+\end{proof}
+
+
+
+
+\section{Disjoint supports and the sharp deficit}
+\label{sec:lower}
+
+One construction gives the lower bound for both the unrestricted problem
+and the problem on a prescribed core.
+Take independent uniform random variables~$U_j$ on~$(0,1)$ and set
+\begin{equation}
+\label{eq:pairtest}
+S=\{j\colon U_j<\pi_j\},
+\qquad
+T=\{j\colon 1-U_j<\pi_j\}.
+\end{equation}
+Reflecting every~$U_j$ about~$1/2$ interchanges the two supports,
+so they have the same law~$Q$.
+Their traces on~$[r]$ are complementary almost surely,
+so $H(T)=-H(S)$.
+If $t(r+1)\ge L$ then every~$\pi_j$ is at most~$1/2$,
+so the supports are disjoint everywhere.
+
+\begin{proposition}[Deficit from a pair of supports]
+\label{prop:pairtest}
+Suppose $t\asymp h^{-1}$,
+with $0\le r\le L/t$ and $\EE_Q M_S=n+O(h)$.
+Let~$\FF$ be an intersecting family.
+If $t(r+1)<L$,
+assume also that every two members meet in~$[r]$.
+Write~$\FF_{t,r}$ for the family accepted by the rule $H>0$.
+With the scale~$\omega$ from \cref{eq:scorewidth}
+there are uniform positive constants~$c,C$ such that
+\begin{align}
+p(n)-\abs{\FF}
+&\ge c e^{-C\omega}\frac{W_r(t)}{h^{3/2}\sqrt{r+1}},
+\label{eq:lowercover}
+\\
+p(n)-\abs{\FF_{t,r}}
+&\le C\frac{W_r(t)}{h^{3/2}\sqrt{r+1}}.
+\label{eq:scoreupper}
+\end{align}
+In particular the two bounds have the same order when $r\asymp h$.
+\end{proposition}
+
+
+
+\subsection{Supports with score near zero}
+\label{sec:pairmeasure}
+
+The score and the conditional mean size depend on the same support.
+The following observation lets us control the mean even after conditioning
+on a rare score event.
+When the indicators of one parity are fixed,
+the other parity can still vary the score on its usual scale.
+
+\begin{lemma}[Central scores]
+\label{lem:centralscore}
+Let $t\asymp h^{-1}$ and $0\le r\le L/t$.
+For a sufficiently large fixed~$K$ set $E=\{\abs{H}\le K\omega\}$.
+Then
+\begin{equation}
+\label{eq:scorewindow}
+Q(E)\asymp\sup_x Q(\abs{H-x}\le K\omega)
+\asymp\frac1{\sqrt{r+1}}.
+\end{equation}
+For any nonnegative random variable~$Y$ depending only on the even indicators
+or only on the odd indicators,
+\begin{equation}
+\label{eq:balancedscore}
+\EE_Q[Y\mid E]\le C\EE_Q Y.
+\end{equation}
+In particular $\EE_Q[(M_S-\EE_Q M_S)^2\mid E]=O(h^3)$.
+\end{lemma}
+\begin{proof}
+The score is a sum of independent fair signs times the weights~$u_j$.
+Since $x\le e^x-1\le 2x$ for $0\le x\le L$,
+\[
+0\le u_j\le\omega+\log\frac{r+1}j
+\quad\text{for $1\le j\le r$},
+\qquad
+u_j\ge\omega
+\quad\text{for $1\le j\le (r+1)/6$}.
+\]
+For large~$r$ the full score and either parity sum thus have variance
+comparable to~$r\omega^2$
+and sum of third absolute moments $O(r\omega^3)$,
+since $\int_0^1\log^3(1/x)\dd x<\infty$.
+The interval estimates following \cref{eq:berry}
+with $m=r$ and $v=\omega$ give \cref{eq:scorewindow}
+and the same upper bound for each parity sum.
+For bounded~$r$ we can enlarge~$K$ to cover the whole score range,
+including the case $r=0$.
+
+Given all indicators of either parity,
+the event~$E$ restricts the independent remaining score
+to an interval of length~$2K\omega$.
+Its conditional probability is therefore at most $C Q(E)$.
+Multiplying by~$Y$ and taking expectations proves \cref{eq:balancedscore}.
+Apply it to the squares of the two centered parity sums of~$M_S$.
+Each has expectation $O(h^3)$ by \cref{lem:moments},
+and the square of their sum is at most twice the sum of their squares.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:pairtest}]
+Let~$\mathcal G$ be the set of supports of members of~$\FF$.
+The two supports in \cref{eq:pairtest} are disjoint on~$[r]$
+and are disjoint everywhere when $t(r+1)\ge L$.
+In either case at most one belongs to~$\mathcal G$.
+Reflection preserves the event~$E$ of \cref{lem:centralscore}
+since the scores are opposite.
+Thus
+\begin{equation}
+\label{eq:halfscore}
+Q(S\notin\mathcal G\mid E)\ge 1/2.
+\end{equation}
+Since $\EE_Q M_S=n+O(h)$,
+\cref{lem:centralscore} gives $\EE_Q[(M_S-n)^2\mid E]=O(h^3)$.
+Choose~$A$ so that the conditional probability of
+$\abs{M_S-n}>Ah^{3/2}$ is at most~$1/8$.
+The exceptional set in \cref{lem:moments} also has conditional probability
+at most~$1/8$ for large~$n$,
+since its probability is exponentially small and \cref{eq:scorewindow} holds.
+By \cref{eq:halfscore} we conclude that with conditional probability at least~$1/4$
+the whole support class is omitted and $P_S\ge c_1h^{-3/2}$.
+On~$E$ we also have $e^{H/2}\ge e^{-K\omega/2}$.
+Multiplying these bounds by $W_r(t)Q(E)$ in \cref{eq:likelihood}
+proves \cref{eq:lowercover}.
+
+For the score rule,
+partition the rejected scores into intervals $(-k-1,-k]$ for integers $k\ge 0$.
+Each has probability $O((r+1)^{-1/2})$ by \cref{eq:scorewindow}
+and contributes a factor $e^{H/2}\le e^{-k/2}$.
+Use $P_S=O(h^{-3/2})$ from \cref{lem:moments}
+and $P_S\le 1$ on its exponentially small exceptional set.
+Summing the geometric series in \cref{eq:likelihood} gives \cref{eq:scoreupper}.
+\end{proof}
+
+
+
+\subsection{The unrestricted problem}
+\label{sec:lowerproof}
+
+\begin{proof}[Proof of \cref{thm:deficit,thm:profile}]
+
+Take $t=a_*/h$ and $r=\abs{J_t}$.
+Then $j\le r$ exactly when $j<b_*h$,
+so $\FF_{t,r}=\FF_{w^{(n)}}(n)$.
+By \cref{lem:upper,eq:upper} this rule is intersecting
+and its deficit is at most $e^{2a_*h}$ for every~$n$.
+
+Since $tr<L\le t(r+1)$,
+we have $tr=L+O(h^{-1})$ and $\omega=O(1)$.
+Both functions~$A,C$ are smooth near~$L$ and take the value~$a_*^2$ there.
+Thus \cref{lem:riemann} gives
+\[
+\EE_Q M_S=n+O(h),
+\qquad
+W_r(t)\asymp h^{-1/4}e^{2a_*h}.
+\]
+Now \cref{prop:pairtest} applies to every intersecting family.
+Using $r\asymp h$ we obtain
+\[
+D(n)\asymp p(n)-\abs{\FF_{w^{(n)}}(n)}
+\asymp h^{-3/2}h^{-1/2}h^{-1/4}e^{2a_*h}
+=n^{-9/8}e^{2a_*\sqrt n}.\qedhere
+\]
+\end{proof}
+
+
+
+
+\section{The common intersection of maximum families}
+\label{sec:commonmaximum}
+
+We apply Hajnal's intersection--union lemma to all maximum families.
+Combined with \cref{thm:deficit},
+it gives the sharp order of the deficit of their common intersection
+and reduces exact classification to the partitions whose membership varies.
+For $n\ge 1$,
+let~$\mathfrak M_n$ be the collection of all maximum intersecting families
+in~$\PP_n$,
+and define
+\begin{equation}
+\label{eq:commonregions}
+\mathcal C_n=\bigcap_{\FF\in\mathfrak M_n}\FF,
+\qquad
+\mathcal U_n=\bigcup_{\FF\in\mathfrak M_n}\FF,
+\qquad
+\mathcal A_n=\mathcal U_n\setminus\mathcal C_n.
+\end{equation}
+Thus~$\mathcal C_n$ contains the partitions accepted by every maximum,
+while~$\mathcal A_n$ contains those whose membership varies between maxima.
+Let~$G_n$ be the simple graph with vertex set~$\PP_n$
+in which two distinct vertices are adjacent exactly when their supports are disjoint.
+For a vertex set~$W$,
+the induced graph~$G_n[W]$ retains the vertices in~$W$
+and every edge between them.
+An independent set is a vertex set containing no adjacent pair.
+A maximum independent set has the largest possible cardinality.
+
+\begin{theorem}[Common intersection and residual classification]
+\label{thm:commonmaximum}
+For every $n\ge 1$,
+\begin{equation}
+\label{eq:commondeficit}
+D(n)\le p(n)-|\mathcal C_n|\le 2D(n),
+\qquad
+|\mathcal A_n|\le 2D(n).
+\end{equation}
+Consequently,
+\begin{equation}
+\label{eq:commonasymptotic}
+p(n)-\abs{\mathcal C_n}\asymp n^{-9/8}e^{2a_*\sqrt n},
+\qquad
+\abs{\mathcal C_n}\sim p(n).
+\end{equation}
+Every maximum family is uniquely of the form $\mathcal C_n\cup I$,
+where~$I$ is a maximum independent set of~$G_n[\mathcal A_n]$.
+Conversely,
+every such~$I$ gives a maximum intersecting family.
+\end{theorem}
+\begin{proof}
+By the definition of~$G_n$,
+its maximum independent sets
+are exactly the maximum intersecting families in~$\PP_n$.
+Write $\alpha(H)$ for the largest size of an independent set in a finite graph~$H$.
+The intersection--union lemma of \citet[Lem., p.~721]{Hajnal1965},
+applied to maximum cliques of the complementary graph,
+gives
+\begin{equation}
+\label{eq:hajnalapplication}
+|\mathcal C_n|+|\mathcal U_n|
+\ge 2\alpha(G_n)=2M(n).
+\end{equation}
+Since $|\mathcal U_n|\le p(n)$ and $|\mathcal C_n|\le M(n)$,
+\cref{eq:hajnalapplication,eq:deficitdefinition} imply
+\[
+p(n)-2D(n)=2M(n)-p(n)
+\le |\mathcal C_n|\le M(n)=p(n)-D(n).
+\]
+The remaining bound in \cref{eq:commondeficit}
+follows from $\mathcal A_n\subseteq\PP_n\setminus\mathcal C_n$.
+Now \cref{eq:deficit,eq:relative} give \cref{eq:commonasymptotic}.
+
+Every member of~$\mathcal U_n$ occurs in a maximum containing~$\mathcal C_n$.
+Thus no edge of~$G_n$ joins~$\mathcal C_n$ to~$\mathcal A_n$.
+Removing~$\mathcal C_n$ from any maximum leaves an independent set
+in the residual graph,
+and adjoining~$\mathcal C_n$ to any such independent set preserves intersection.
+Hence $\alpha(G_n[\mathcal A_n])=M(n)-\abs{\mathcal C_n}$
+and the two operations are inverse on the maxima.
+\end{proof}
+
+For example,
+at~$n=2$ the two maxima are the singleton families
+$\{(2)\}$ and $\{(1,1)\}$.
+Thus $\mathcal C_2=\varnothing$,
+$\mathcal A_2=\PP_2$,
+and $D(2)=1$.
+Both upper bounds in \cref{eq:commondeficit} are equalities.
+The residual graph is a single edge,
+whose two maximum independent sets recover the two maxima.
+
+
+
+
+\section{Support restrictions for members of maximum families}
+\label{sec:universal}
+
+Every accepted partition excludes all partitions avoiding its support.
+We turn this observation into one integral constraint.
+Moving intervals to the left then bounds the number of distinct parts,
+the minimum part,
+and the number of small distinct parts.
+
+For a finite set~$S$ of positive integers let $p_{-S}(n)$
+count partitions avoiding~$S$.
+Define
+\begin{equation}
+\label{eq:forbiddenenergy}
+Z_S(t)=\prod_{j\notin S}(1-e^{-tj})^{-1},
+\qquad
+E_n(S)=\inf_{t>0}\{nt+\log Z_S(t)\}.
+\end{equation}
+Represent each $j\in S$ by a cell of length~$1/h$,
+where $h=\sqrt n$.
+For the union of these cells we have
+\begin{equation}
+\label{eq:supportbudget}
+U_S=\bigcup_{j\in S}\brk2{\frac{j-1}h,\,\frac jh},
+\qquad
+\abs{U_S}=\frac{\abs{S}}h,
+\qquad
+\int_{U_S}x\dd x
+=\frac1n\sum_{j\in S}(j-1/2)\le 1
+\end{equation}
+whenever~$S$ is feasible.
+Here $\abs{U_S}$ denotes length,
+and endpoints have no effect on the integrals.
+For a finite union~$U$ of bounded intervals in the positive half-line set
+\begin{equation}
+\label{eq:intervalenergy}
+\mathcal E(U)=\min_{a>0}
+\brk[c]2{a+\frac{\alpha^2}a-\int_U f(ax)\dd x}.
+\end{equation}
+The expression in braces equals $a+\int_{(0,\infty)\setminus U}f(ax)\dd x$.
+Its derivative is
+\begin{equation}
+\label{eq:jointmean}
+1-\int_{(0,\infty)\setminus U}\frac{x}{e^{ax}-1}\dd x.
+\end{equation}
+The integral decreases strictly from infinity to zero,
+so the minimum exists and is unique.
+Since~$f$ is positive and strictly decreasing,
+enlarging~$U$ or moving some of it to the left without overlap
+strictly decreases the energy whenever a positive length is affected.
+
+We will also use one estimate for moving endpoints.
+For $\abs{U}\le\sqrt2$ the minimizing~$a$ exceeds~$1/2$.
+Indeed the integral in \cref{eq:jointmean} at $a=1/2$ is at least
+$4\alpha^2-2\sqrt2>1$,
+since the integrand is at most~$2$.
+Evaluating each minimum at the other minimizing parameter gives
+\begin{equation}
+\label{eq:energycomparison}
+\abs{\mathcal E(U)-\mathcal E(V)}
+\le\int_{U\mathbin\triangle V}f(x/2)\dd x
+\qquad\text{for $\abs{U},\abs{V}\le\sqrt2$}.
+\end{equation}
+Thus the energy varies continuously with the endpoints.
+Moving endpoints bounded away from zero by at most~$\delta$
+changes the energy by $O(\delta)$ for a fixed number of intervals.
+
+\begin{theorem}[A universal constraint on accepted supports]
+\label{thm:entropyconstraint}
+For every member of every maximum family,
+its support~$S$ satisfies
+\begin{align}
+E_n(S)&\le 2a_*h-\frac38\log n+O(1),
+\label{eq:entropyconstraint}
+\\
+\mathcal E(U_S)&\le 2a_*-\frac{\log n}{8h}+O(h^{-1}).
+\label{eq:cellconstraint}
+\end{align}
+Both estimates are uniform as $n\to\infty$.
+\end{theorem}
+
+For a fixed forbidden set,
+\citet[Thm.~2]{Hancl2020} gives an asymptotic equivalent.
+For an initial interval of forbidden values,
+\citet[Thm.~1]{NicolasSarkozy2000}
+and \citet[Thm.~1.2]{MosakiNicolasSarkozy2004}
+give sharper saddle-point expansions.
+We need a uniform estimate for arbitrary sets of up to order~$h$ values.
+
+\begin{lemma}[Uniform forbidden-part estimate]
+\label{lem:uniformsaddle}
+For each fixed $B>0$,
+uniformly over finite sets~$S$ with $\abs{S}\le Bh$,
+\begin{equation}
+\label{eq:uniformsaddle}
+\log p_{-S}(n)=E_n(S)-\frac34\log n+O_B(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose~$t$ so that the independent geometric variables of
+\cref{eq:geometriclaw} give
+\begin{equation}
+\label{eq:forbiddenlaw}
+X=\sum_{j\notin S}jG_j,
+\qquad
+\EE X=\sum_{j\notin S}\frac{j}{e^{tj}-1}=n.
+\end{equation}
+The mean decreases continuously from infinity to zero,
+and $n-\EE X$ is the derivative in \cref{eq:forbiddenenergy}.
+Thus this choice gives the minimum.
+Since $U(t)-Bh/t\le\EE X\le U(t)$,
+\cref{eq:geometricmean} puts $th$ in a compact positive interval
+depending only on~$B$.
+Indeed at $t=a/h$ the two bounds divided by~$n$ are
+$\alpha^2/a^2-B/a+O_a(h^{-1})$ and $\alpha^2/a^2+O_a(h^{-1})$,
+so we may bracket the root by fixed small and large values of~$a$.
+
+Apply \cref{lem:countcompletion} with $T=\mathbb Z_{>0}\setminus S$,
+with shift $s=0$ and with $D=B+2$.
+At least~$h$ values up to~$Dh$ remain.
+For $d\ge (2B+4)h$ there are at least~$h$ allowed pairs $i<j$
+summing to~$d$,
+since each forbidden value destroys at most one pair.
+Thus the lower bound applies with $\ell=2B+4$ and $\delta=1$
+for any required~$R$.
+Every allowed partition of~$n$ has probability $e^{-nt}/Z_S(t)$,
+so
+\[
+p_{-S}(n)=e^{E_n(S)}\Prob(X=n)\asymp e^{E_n(S)}h^{-3/2}.
+\]
+Taking logarithms gives \cref{eq:uniformsaddle}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:entropyconstraint}]
+If $S$ has~$r$ elements then $r(r+1)/2\le n$.
+Apply \cref{lem:uniformsaddle} with $B=\sqrt2$.
+Since $p_{-S}(n)\le D(n)$,
+subtracting the logarithmic terms in \cref{eq:deficit,eq:uniformsaddle}
+gives \cref{eq:entropyconstraint}.
+
+At the minimizing $t=a/h$ in \cref{eq:forbiddenenergy},
+we have $\sum_{j\in S} f(tj)\le h\int_{U_S}f(ax)\dd x$
+by comparison with the right endpoints of the cells.
+Hence \cref{eq:riemann,eq:intervalenergy} give
+\begin{align*}
+E_n(S)
+&=nt+\log Z(e^{-t})-\sum_{j\in S}f(tj)
+\\
+&\ge h\mathcal E(U_S)-\frac14\log n-O(1).
+\end{align*}
+Combining this with \cref{eq:entropyconstraint}
+proves \cref{eq:cellconstraint}.
+\end{proof}
+
+
+
+\subsection{The minimum part and the number of distinct parts}
+\label{sec:jointsupport}
+
+If every cell of~$U_S$ starts at or above~$d$,
+the interval starting at~$d$ of the same length minimizes the energy.
+The largest possible length under \cref{eq:supportbudget}
+is $e(d)-d$ with $e(d)=\sqrt{d^2+2}$.
+For $d,b\ge 0$ put
+\begin{align}
+\Omega(d,b)
+&=\mathcal E((d,d+b))
+=\min_{a>0}\brk[c]2{a+\frac{\alpha^2-K(ad)+K(a(d+b))}{a}},
+\label{eq:jointentropy}
+\\
+\Phi(b)&=\Omega(0,b),
+\qquad
+\Xi(d)=\Omega(d,\,e(d)-d).
+\label{eq:jointlimits}
+\end{align}
+Increasing~$b$ enlarges the interval,
+so $\Omega(d,b)$ decreases strictly.
+Increasing~$d$ moves the interval to the right and in the case of~$\Xi$
+also shortens it.
+Thus $\Phi$ decreases strictly and $\Xi$ increases strictly.
+
+We have $\Phi(0)=2\alpha>2a_*$
+and $\Xi(0)=\Phi(\sqrt2)\le 1+K(\sqrt2)<4/3$
+by the series $K(z)=\sum_{k\ge 1}e^{-kz}/k^2\le 1/(e^z-1)$.
+To bound $\Xi(\sqrt2)$ from below,
+observe that $xf(x)\le L^2$ for all $x>0$.
+Indeed $f(f(x))=x$ and $f(L)=L$,
+so it suffices to consider $0<x\le L$.
+There the product has derivative zero at~$L$ and second derivative
+$[2-(2-x)e^x]/(e^x-1)^2<0$ since $(2-x)e^x$ increases from~$2$.
+Consequently for every $a>0$,
+\[
+K(a\sqrt2)-K(2a)
+\le L^2\int_{a\sqrt2}^{2a}\frac{\dd x}x
+=\frac{L^3}2.
+\]
+Substitution in \cref{eq:jointentropy} gives
+$\Xi(\sqrt2)\ge 2\sqrt{\alpha^2-L^3/2}>2a_*$,
+where the last inequality follows from $12L^2(1+L)<\pi^2$.
+Consequently the constants~$\beta$ and~$d_0$ defined by
+\begin{equation}
+\label{eq:supportconstants}
+\Phi(\beta)=2a_*=\Xi(d_0)
+\end{equation}
+are unique in $(0,\sqrt2)$.
+Numerically,
+\[
+\beta=0.03271138754\ldots,
+\qquad
+d_0=1.09417871793\ldots.
+\]
+
+For $0\le d\le d_0$ define the threshold~$\mathcal B(d)$ by
+\begin{equation}
+\label{eq:jointboundary}
+\Omega(d,\mathcal B(d))=2a_*,
+\qquad
+0<\mathcal B(d)\le e(d)-d.
+\end{equation}
+
+\begin{theorem}[Joint minimum and support bound]
+\label{thm:jointsupport}
+The function~$\mathcal B$ is well defined,
+continuous and strictly increasing on~$[0,d_0]$,
+with
+\begin{equation}
+\label{eq:jointendpoints}
+\mathcal B(0)=\beta,
+\qquad
+\mathcal B(d_0)=e(d_0)-d_0.
+\end{equation}
+There is an absolute constant~$c>0$ such that for every sufficiently large~$n$
+and every member of every maximum family,
+its support~$S$ satisfies
+\begin{equation}
+\label{eq:jointdiscrete}
+d_S=\frac{\min S-1}h\le d_0-c\frac{\log n}h,
+\qquad
+\abs{S}\ge h\mathcal B(d_S)+c\log n.
+\end{equation}
+In particular for every fixed $d\in[0,d_0]$ and all sufficiently large~$n$,
+\begin{equation}
+\label{eq:jointsupport}
+\min S\ge d\sqrt n
+\quad\Longrightarrow\quad
+\abs{S}\ge\mathcal B(d)\sqrt n.
+\end{equation}
+\end{theorem}
+\begin{proof}
+For each~$d$ in the stated interval the function $\Omega(d,b)$
+decreases strictly from $2\alpha$ at $b=0$
+to $\Xi(d)\le 2a_*$ at $b=e(d)-d$.
+Continuity and strict monotonicity in~$b$ give a unique continuous root
+with the endpoints in \cref{eq:jointendpoints}.
+Moving the interval right raises the energy strictly at fixed positive length.
+Thus the root increases strictly.
+
+Set $d=d_S$ and $b=\abs{S}/h$.
+Arranging the cells consecutively from~$d$ minimizes their first moment
+and maximizes the integral of~$f(ax)$ for every~$a$.
+Hence \cref{eq:supportbudget} gives $db+b^2/2\le 1$,
+or $b\le e(d)-d$.
+By \cref{eq:cellconstraint},
+\begin{equation}
+\label{eq:jointcompression}
+\Xi(d)\le\Omega(d,b)\le\mathcal E(U_S)
+\le 2a_*-\frac{\log n}{8h}+O(h^{-1}).
+\end{equation}
+In particular $d<d_0$ and $b>\mathcal B(d)$ for large~$n$.
+To recover the threshold energy~$2a_*$ in \cref{eq:jointcompression},
+we can either increase~$d$ to~$d_0$ in~$\Xi$
+or shorten the interval in~$\Omega$ to length~$\mathcal B(d)$.
+In the first comparison both endpoints move by at most $d_0-d$
+and stay away from zero when $d\ge d_0/2$.
+In the second only the right endpoint moves,
+and it stays at or above~$\beta$.
+Since each increase is at least $(\log n)/(8h)-O(h^{-1})$,
+\cref{eq:energycomparison} gives both gaps in \cref{eq:jointdiscrete}.
+For $d<d_0/2$ the first gap holds directly.
+
+Finally suppose $\min S\ge d\sqrt n$ for fixed $0<d\le d_0$.
+The left endpoint~$d_S$ is at least $d-1/h$.
+Moving it to~$d$ while preserving the length~$b$
+therefore increases the energy by at most $O_d(h^{-1})$
+by \cref{eq:energycomparison} and monotonicity.
+For $d=0$ it can only decrease the energy.
+Thus $\Omega(d,b)<2a_*$ in either case for large~$n$,
+which proves \cref{eq:jointsupport}.
+\end{proof}
+
+\begin{theorem}[Universal support bounds]
+\label{thm:universalsupport}
+For some absolute constant~$c>0$,
+every member~$\lambda$ of every maximum family satisfies
+\begin{equation}
+\label{eq:universalsupport}
+\abs{\supp(\lambda)}\ge\beta\sqrt n+c\log n,
+\qquad
+\min\supp(\lambda)\le d_0\sqrt n-c\log n
+\end{equation}
+for all sufficiently large~$n$.
+\end{theorem}
+\begin{proof}
+Use $\mathcal B(d_S)\ge\mathcal B(0)=\beta$
+and $\min S=hd_S+1$ in \cref{eq:jointdiscrete},
+decreasing~$c$ to absorb the unit shift.
+\end{proof}
+
+\begin{corollary}[An explicit subfamily common to all maxima]
+\label{cor:commoninner}
+Set
+\begin{equation}
+\label{eq:commoninner}
+R_n=\lfloor d_0\sqrt n\rfloor,
+\qquad
+\mathcal I_n=\{\lambda\in\PP_n\colon[R_n]\subseteq\supp(\lambda)\}.
+\end{equation}
+Every maximum family contains~$\mathcal I_n$ for all sufficiently large~$n$.
+Its size is
+\begin{equation}
+\label{eq:commoncount}
+\abs{\mathcal I_n}
+=p\brk2{n-\frac{R_n(R_n+1)}2}
+=\exp\brk1{(\rho+o(1))\sqrt n},
+\end{equation}
+where the exponent is $\rho=2\alpha\sqrt{1-d_0^2/2}=1.62512063908\ldots$.
+\end{corollary}
+\begin{proof}
+By \cref{eq:universalsupport} every member meets~$[R_n]$.
+Each partition containing~$[R_n]$ can therefore be adjoined to any maximum
+and so already belongs to it.
+Deleting one copy of each prescribed part proves the count.
+Since $d_0<\sqrt2$,
+the asymptotic estimate follows from \cref{eq:HR}.
+\end{proof}
+
+\begin{table}[ht]
+\caption{The joint support threshold from \cref{eq:jointboundary}.}
+\label{tab:jointthreshold}
+\centering
+\begin{tabular}{>{$}c<{$} >{$}c<{$}}
+\toprule
+d&\mathcal B(d)\text{ (approximately)}
+\\
+\midrule
+0&0.0327114
+\\
+0.5&0.214781
+\\
+1&0.572794
+\\
+d_0&0.6939004
+\\
+\bottomrule
+\end{tabular}
+\end{table}
+For example,
+\cref{eq:jointsupport,tab:jointthreshold} show that a member
+of a maximum family with minimum part at least~$\sqrt n$
+has at least $\mathcal B(1)\sqrt n$ distinct parts for large~$n$,
+where $\mathcal B(1)\approx 0.572794$.
+
+\begin{corollary}[Rigidity at the minimum-part bound]
+\label{cor:endpointrigidity}
+Let~$\lambda_n$ belong to a maximum intersecting family of partitions of~$n$,
+and put $S_n=\supp(\lambda_n)$.
+Suppose that $\min S_n/\sqrt n\to d_0$.
+Set
+\begin{equation}
+\label{eq:endpointinterval}
+e_0=\sqrt{d_0^2+2}=1.78807915562\ldots,
+\qquad
+T_n=\{j\ge 1\colon d_0\sqrt n\le j\le e_0\sqrt n\}.
+\end{equation}
+Then
+\begin{equation}
+\label{eq:endpointrigidity}
+|S_n\mathbin\triangle T_n|=o(\sqrt n),
+\qquad
+n-\sum_{j\in S_n}j=o(n).
+\end{equation}
+In particular,
+the total mass in copies beyond the first copy of each distinct part is~$o(n)$.
+\end{corollary}
+\begin{proof}
+Write $U=U_{S_n}$,
+$d=(\min S_n-1)/h$ and $b=\abs{U}$.
+By \cref{eq:jointdiscrete,eq:supportbudget},
+\[
+\mathcal B(d)\le b\le e(d)-d.
+\]
+Since $d\to d_0$,
+both endpoints tend to $e_0-d_0$ by \cref{thm:jointsupport}.
+The interval $I=(d,d+b)$ therefore satisfies
+\[
+\int_I x\dd x=db+b^2/2\longrightarrow 1.
+\]
+It minimizes the first moment among sets of length~$b$ above~$d$.
+Consequently $\int_U x\dd x\to 1$ by \cref{eq:supportbudget},
+giving $\sum_{j\in S_n}j=n-o(n)$.
+
+Set $v=\abs{U\setminus I}=\abs{I\setminus U}$.
+The least possible increase in the moment comes from moving
+the rightmost length~$v$ of~$I$ immediately beyond its right endpoint.
+Thus
+\begin{equation}
+\label{eq:intervalstability}
+o(1)=\int_U x\dd x-\int_I x\dd x
+\ge\int_{d+b}^{d+b+v}x\dd x-\int_{d+b-v}^{d+b}x\dd x
+=v^2.
+\end{equation}
+Hence $\abs{U\mathbin\triangle I}=2v=o(1)$.
+Both endpoints of~$I$ converge to the corresponding endpoints
+of $(d_0,e_0)$,
+as do those of the cells for~$T_n$ taken together.
+The triangle inequality gives
+$\abs{S_n\mathbin\triangle T_n}/h=\abs{U\mathbin\triangle U_{T_n}}=o(1)$.
+\end{proof}
+
+
+
+\subsection{A positive density of small distinct parts}
+\label{sec:prefixdensity}
+
+We can also keep track of how much of~$U_S$ lies below a cut at~$b$.
+Fix $b>d_0$.
+For $0\le k\le\min\{b,\sqrt2\}$ put
+\begin{align}
+e_b(k)&=\sqrt{b^2+2-k^2},
+\notag
+\\
+\Theta_b(k)
+&=\mathcal E\brk1{(0,k)\cup(b,e_b(k))}
+=\min_{a>0}\brk[c]2{a+\frac{K(ak)-K(ab)+K(ae_b(k))}{a}}.
+\label{eq:prefixsaddle}
+\end{align}
+The two intervals use the entire moment budget in \cref{eq:supportbudget}.
+Increasing~$k$ adds length on the left and removes less on the right,
+since $\abs{e_b'(k)}=k/e_b(k)<1$ in the interior.
+Thus $\Theta_b$ decreases strictly.
+It is continuous by \cref{eq:energycomparison},
+since the moment bound implies total length at most~$\sqrt2$.
+The endpoints are $\Theta_b(0)=\Xi(b)>2a_*$
+and $\Theta_b(\min\{b,\sqrt2\})=\Phi(\sqrt2)<2a_*$.
+Define~$\theta(b)$ by the unique root $\Theta_b(\theta(b))=2a_*$.
+
+\begin{theorem}[Universal prefix support bound]
+\label{thm:prefixdensity}
+For each fixed $b>d_0$ there is a constant~$c_b>0$
+such that for every sufficiently large~$n$ and every member~$\lambda$
+of every maximum family,
+\[
+\abs{\supp(\lambda)\cap[\lfloor b\sqrt n\rfloor]}
+\ge\theta(b)\sqrt n+c_b\log n.
+\]
+In particular,
+the threshold at~$b=2$ is $\theta(2)=0.02399434896\ldots$.
+\end{theorem}
+\begin{proof}
+Write $S=\supp(\lambda)$ and $k=\abs{U_S\cap(0,b)}$.
+Move the portions on the two sides of~$b$ to the left endpoints
+of their respective intervals.
+The result is $(0,k)\cup(b,y)$ up to endpoints,
+with $k^2+y^2-b^2\le 2$ by \cref{eq:supportbudget}.
+Thus $y\le e_b(k)$.
+Extending the second interval to~$e_b(k)$ only decreases the energy,
+so \cref{eq:cellconstraint} yields
+\[
+\Theta_b(k)\le\mathcal E(U_S)
+\le 2a_*-\frac{\log n}{8h}+O(h^{-1}).
+\]
+It follows that $k>\theta(b)$.
+The two moving endpoints~$k$ and~$e_b(k)$ stay away from zero
+and move by at most $k-\theta(b)$ from their threshold positions.
+Thus \cref{eq:energycomparison} gives
+$k\ge\theta(b)+c'_b(\log n)/h$ for some $c'_b>0$.
+At most one cell crosses the cut,
+so $\abs{S\cap[\lfloor bh\rfloor]}\ge hk-1$.
+This proves the claim after reducing the constant.
+\end{proof}
+
+
+
+
+\section{The sharp effect of restricting the core}
+\label{sec:corelaw}
+
+For a prescribed initial core we can use the same support comparison.
+When the core is sufficiently small for \cref{lem:realization} below,
+the two supports need only have disjoint traces on the core.
+This lets us keep the original presence probabilities above the core,
+even when some of them exceed one half.
+
+Recall the functions~$A,C,g$ from \cref{eq:corefunctions,eq:Az}.
+For $0\le b\le b_*$ define~$z=z(b)$ and the rate~$\Psi(b)$ by
+\begin{align}
+b&=\frac{z}{\sqrt{A(z)}},
+\qquad\text{with $0\le z\le L$},
+\label{eq:coreparameter}
+\\
+\Psi(b)&=\sqrt{A(z)}+\frac{C(z)}{\sqrt{A(z)}}.
+\label{eq:coreprofile}
+\end{align}
+Indeed $g'(z)>0$ on $(0,L)$,
+so $A'(z)=-zg'(z)<0$ there.
+By \cref{eq:coreendpoint} the right side of \cref{eq:coreparameter}
+increases strictly from zero to~$b_*$.
+Extend the function by $\Psi(b)=2a_*$ for $b\ge b_*$.
+
+\begin{theorem}[Core-size law]
+\label{thm:corelaw}
+Uniformly over all integers $r\ge 0$,
+\begin{equation}
+\label{eq:corelaw}
+\log D_r(n)
+=h\Psi(r/h)-\frac94\log h
++O\brk2{1+\log\brk1{1+\frac h{r+1}}}.
+\end{equation}
+The error is $O(\log n)$ throughout.
+For each fixed $\varepsilon>0$ this gives
+\begin{equation}
+\label{eq:coreasymptotic}
+\log D_r(n)
+=\sqrt n\,\Psi(r/\sqrt n)-\frac98\log n+O_\varepsilon(1)
+\qquad\text{for $r\ge\varepsilon\sqrt n$}.
+\end{equation}
+In particular for every fixed $b>0$ the deficit with $r=\lfloor b\sqrt n\rfloor$
+has exponential rate~$\Psi(b)$ on the scale~$\sqrt n$.
+The rate satisfies
+\begin{equation}
+\label{eq:corederivative}
+\Psi(0)=2\alpha,
+\qquad
+\Psi'(b)=g(z(b))<0
+\quad\text{for $0<b<b_*$},
+\qquad
+\Psi(b_*)=2a_*,
+\end{equation}
+and
+\begin{equation}
+\label{eq:cubic}
+\Psi(b)-2a_*\sim\frac{A_*}{6}(b_*-b)^3
+\qquad\text{as $b\uparrow b_*$}.
+\end{equation}
+\end{theorem}
+
+\begin{lemma}[Disjoint realization of traces]
+\label{lem:realization}
+If $n\ge r(r+1)/2+2r+2$,
+any two disjoint subsets of~$[r]$ occur as the traces
+of two disjoint partitions of~$n$.
+Consequently the accepted traces of an intersecting family determined
+by~$[r]$ must form an intersecting set family.
+\end{lemma}
+\begin{proof}
+Use one copy of each prescribed part on its respective side.
+Both remaining sums~$a$ and~$b$ are at least $2r+2$.
+If $a\ne b$ append each sum as a single part.
+If $a=b$ append~$a$ on the left and the parts~$r+1$ and $a-r-1$
+on the right.
+All new values exceed~$r$ and the two sides are disjoint.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:corelaw}]
+Write $b=r/h$.
+For $b\le b_*$ set $a=\sqrt{A(z(b))}$ and $t=a/h$.
+Then $tr=z(b)\le L$ and $\alpha\ge a\ge a_*$.
+Since $A(tr)=a^2$,
+we obtain $\EE_Q M_S=n+O(h)$ uniformly from \cref{eq:coremean}.
+Also $r\le b_*h$ with $b_*<\sqrt2$,
+so \cref{lem:realization} applies for all sufficiently large~$n$.
+
+Every two members of an intersecting family determined by~$[r]$
+therefore meet in~$[r]$.
+The rule $H>0$ is itself determined by~$[r]$ and intersecting by \cref{lem:upper}.
+Applying the two bounds in \cref{prop:pairtest} gives
+\begin{equation}
+\label{eq:corelower}
+\log D_r(n)
+=\log W_r(t)-\frac32\log h-\frac12\log(r+1)+O(\omega).
+\end{equation}
+Now $nt+C(tr)/t=h\Psi(b)$ by \cref{eq:coreprofile},
+and $\log(r+1)=\log h+O(\omega)$ by \cref{eq:scorewidth}.
+Substituting \cref{eq:restrictedriemann} into \cref{eq:corelower}
+proves \cref{eq:corelaw} since $t\asymp h^{-1}$.
+
+For $b\ge b_*$ we simply use
+\[
+D(n)\le D_r(n)\le p(n)-\abs{\FF_{w^{(n)}}(n)}
+\]
+since the explicit profile fits in the core.
+Apply \cref{thm:deficit,thm:profile}.
+The floor in the fixed~$b$ assertion has no effect on the limit by continuity.
+
+For the derivative,
+write $\Psi(b)=a+C(ba)/a$.
+The partial derivative with respect to~$a$ is
+$1-A(ba)/a^2=0$ by \cref{eq:Az}.
+Only the partial derivative in~$b$ remains,
+giving $g(ba)$.
+The endpoints follow from \cref{eq:coreendpoint}.
+Since $A'(L)=0$,
+differentiation of \cref{eq:coreparameter} gives $z'(b_*^-)=a_*$.
+Thus $g(z(b))\sim-A_*(b_*-b)^2/2$ by \cref{eq:coreendpoint}.
+Integrating from~$b$ to~$b_*$ proves \cref{eq:cubic}.
+\end{proof}
+
+For comparison with a direct saddle-point formulation,
+the bounds in \cref{eq:corelower} also imply the uniform estimate
+\begin{equation}
+\label{eq:coreenergyasymptotic}
+\log D_r(n)\ge\inf_{t>0}\log W_r(t)-O(\log n).
+\end{equation}
+For $r\le b_*h$ use the chosen~$t$.
+For larger~$r$ use $t=a_*/h$ and the fact that adding factors
+to~$B_r(t)$ can only decrease the product.
+Then $D_r(n)\ge D(n)$ and \cref{eq:deficit,eq:upper}
+give the same estimate.
+
+
+
+\subsection{A quantitative lower bound for the determining core}
+\label{sec:quantitativecore}
+
+\begin{proposition}
+\label{prop:quantitativecore}
+The exact core size satisfies
+\begin{equation}
+\label{eq:kappalower}
+\kappa(n)\ge b_*\sqrt n-O(n^{1/3}).
+\end{equation}
+The same bound holds for the minimum positive-prefix length
+among exact optima within the decreasing weighted-majority class.
+In particular the lower limit of either length divided by~$\sqrt n$
+is at least~$b_*$.
+\end{proposition}
+\begin{proof}
+In either class the optimal deficit is at most that of the explicit profile.
+If an optimum is determined by~$[r]$,
+then $D_r(n)$ is no larger than its deficit.
+Thus \cref{thm:profile,eq:corelaw} first exclude $r/h\le b_*/2$
+by strict decrease of~$\Psi$ below~$b_*$.
+For $b_*/2<r/h<b_*$,
+the identical logarithmic terms in \cref{thm:profile,eq:coreasymptotic}
+cancel in the comparison with the profile,
+giving
+\[
+h\brk1{\Psi(r/h)-2a_*}=O(1).
+\]
+By \cref{eq:cubic} we have $b_*-r/h=O(h^{-1/3})$,
+as required.
+For $r/h\ge b_*$ the bound is immediate.
+\end{proof}
+
+
+
+
+\section{Finite-core reductions}
+\label{sec:compression}
+
+We construct a maximum family determined by an initial core of size~$O(\sqrt n)$.
+Refinement compression gives the reduction and additional intersection properties.
+For decreasing weighted rules,
+subtracting a linear function of the part value gives a shorter positive prefix.
+
+\begin{theorem}[Finite-core upper bound]
+\label{thm:coreupper}
+There exists a maximum family determined by $[R(n)]$, where
+\begin{equation}
+\label{eq:corecap}
+R(n)=\left\lfloor\sqrt{16n+65}-8\right\rfloor.
+\end{equation}
+In particular,
+\[
+b_*\le\liminf\frac{\kappa(n)}{\sqrt n}
+\le\limsup\frac{\kappa(n)}{\sqrt n}\le4.
+\]
+\end{theorem}
+
+
+
+\subsection{Refinement compression and a determining core}
+\label{sec:corereduction}
+
+\begin{lemma}[Refinement compression]
+\label{lem:splitting}
+Let~$\rho$ be a partition of~$c$ with at least two parts,
+and put $R=\supp(\rho)$.
+For a partition~$\lambda$ containing~$c$ and avoiding~$R$,
+let~$T\lambda$ replace every copy of~$c$ by a copy of~$\rho$.
+In an intersecting family,
+simultaneously replace each such~$\lambda$ by~$T\lambda$
+whenever~$T\lambda$ is absent from the family.
+This preserves size and intersection.
+\end{lemma}
+\begin{proof}
+Every value in~$R$ is less than~$c$.
+For any fixed~$j\in R$,
+the new multiplicity satisfies
+\begin{equation}
+\label{eq:refinementmultiplicity}
+m_j(T\lambda)=m_j(\rho)m_c(\lambda),
+\end{equation}
+because~$\lambda$ originally avoided~$R$.
+By \cref{eq:refinementmultiplicity},
+$m_c(\lambda)$ is recovered by division by~$m_j(\rho)$.
+All other original multiplicities are unchanged or known to be zero,
+so~$T$ is injective on eligible partitions.
+Its images contain~$R$ and avoid~$c$,
+so the simultaneous replacements preserve cardinality.
+
+Two replaced members share every value in~$R$.
+Suppose a replaced member~$T\lambda$ is disjoint from an unchanged member~$\mu$.
+Any common value of~$\lambda$ and~$\mu$ other than~$c$
+would still occur in~$T\lambda$.
+Hence their only common value was~$c$.
+Also~$\mu$ avoids~$R$,
+so it was eligible for replacement.
+It could remain unchanged only if~$T\mu$ already belonged to the original family.
+But~$T\mu$ removes their sole common value~$c$
+and introduces only values in~$R$,
+which~$\lambda$ avoids.
+Thus~$\lambda$ and~$T\mu$ were disjoint original members,
+a contradiction.
+\end{proof}
+
+\begin{example}[Splitting every copy]
+\label{ex:compression}
+Take $c=5$ and $\rho=(3,2)$.
+The eligible partition $(5,5,1)$ becomes
+\[
+T(5,5,1)=(3,3,2,2,1).
+\]
+Both partitions have size~$11$.
+The two new copies of~$2$ recover the two original copies of~$5$,
+which illustrates injectivity.
+The family operation makes this replacement only when the image is absent.
+For example,
+if an unchanged member met $(5,5,1)$ only at~$5$
+and avoided~$2$ and~$3$,
+then its own image would have to be present already.
+That image would be disjoint from $(5,5,1)$.
+This is the obstruction that makes the simultaneous operation preserve intersection.
+\end{example}
+
+
+\begin{proof}[Proof of \cref{thm:coreupper}]
+Among maximum families choose one maximizing the total number of parts,
+counted with multiplicity,
+\begin{equation}
+\label{eq:potential}
+\sum_{\lambda\in\FF}\sum_{j\ge 1}m_j(\lambda).
+\end{equation}
+Every effective refinement increases this number.
+By \cref{lem:splitting},
+every eligible refinement of every member therefore belongs to~$\FF$.
+
+Consider any two members with a common value $c>R(n)$.
+We claim that some decomposition $c=a+b$ avoids both supports.
+Otherwise their union meets each of the disjoint sets
+$\{a,c-a\}$ for $1\le a\le m=\lfloor c/2\rfloor$.
+Meeting the set indexed by~$a$ costs at least~$a$
+in addition to the two copies of~$c$.
+Hence
+\begin{equation}
+\label{eq:pairbudget}
+2n\ge 2c+\frac{m(m+1)}2
+\ge\frac{(c+8)^2-65}{8}>2n,
+\end{equation}
+where the last inequality follows from \cref{eq:corecap}.
+Thus we may split every copy of~$c$ on one side into~$a$ and~$b$.
+This deletes exactly~$c$ from the common support.
+
+Repeating for the remaining common values above~$R(n)$
+leaves two members whose common support is the original intersection
+within~$[R(n)]$.
+It is nonempty,
+even if we started with the same member twice.
+The traces therefore intersect.
+Accepting every partition with one of these traces preserves intersection,
+so maximality already gives this entire family.
+This proves the upper bound,
+and \cref{eq:kappalower} supplies the lower limit.
+\end{proof}
+
+
+
+\subsection{Arbitrary refinements and higher intersection}
+\label{sec:refinements}
+
+A family is \emph{$t$-intersecting in distinct part values}
+if every two members,
+possibly equal,
+have at least~$t$ common support values.
+We keep the same maximum family throughout this subsection.
+
+\begin{proposition}[Refinement obstruction]
+\label{prop:refinement}
+Let~$\lambda,\mu$ be two members of a maximum family maximizing
+\cref{eq:potential}.
+Let~$C$ and~$U$ denote the intersection and the union of their supports.
+It is impossible to assign to each $c\in C$ a partition of~$c$
+whose support lies outside~$U$,
+with all the assigned supports pairwise disjoint.
+\end{proposition}
+\begin{proof}
+Successively refine all common values in~$\lambda$ as assigned.
+Each replacement support is absent initially
+and stays absent until used because the assigned supports are disjoint.
+All refinements are nontrivial since $C\subseteq U$.
+Thus each step stays in the family by the choice in \cref{eq:potential}
+and \cref{lem:splitting}.
+The final partition is disjoint from~$\mu$,
+a contradiction.
+\end{proof}
+
+\begin{corollary}[Higher intersection for members avoiding small parts]
+\label{cor:higherintersection}
+For every integer $r\ge 1$ the subfamily avoiding~$[r]$
+is $t(r)$-intersecting in distinct part values,
+where
+\begin{equation}
+\label{eq:higherintersection}
+t(r)=2+\left\lfloor\frac{r+3}{6}\right\rfloor.
+\end{equation}
+In particular avoiding~$[3]$ forces three common values
+and avoiding~$[9]$ forces four.
+\end{corollary}
+\begin{proof}
+First suppose $A\subseteq[r]$ has more than~$r/2$ elements.
+Every $c>r$ can be partitioned using at most three distinct values from~$A$.
+Indeed,
+put $m=\min A$ and subtract copies of~$m$ until the remainder~$d$
+satisfies $r<d\le r+m$.
+The reflected set $d-A=\{d-a\colon a\in A\}$ lies in~$[r]$.
+Since $A$ and $d-A$ each occupy more than half the interval they meet,
+giving $d=a+b$ with $a,b\in A$.
+
+Now put $k=\lfloor(r+3)/6\rfloor$.
+Suppose two members avoiding~$[r]$ share at most~$k+1$ values.
+Reserve~$1$ for one common value,
+which we can replace entirely by ones.
+For each other common value use the construction above
+on the still unused elements of~$[r]\setminus\{1\}$.
+Before any of these at most~$k$ steps,
+at most $1+3(k-1)=3k-2<r/2$ values are unavailable.
+When $k=0$ only the reserved value is needed.
+This gives the disjoint replacement supports excluded by
+\cref{prop:refinement}.
+\end{proof}
+
+\begin{corollary}
+\label{cor:noone}
+A maximum family can be chosen so that any two members avoiding~$1$
+share at least two distinct part values.
+\end{corollary}
+\begin{proof}
+Take $r=1$ in \cref{cor:higherintersection}.
+\end{proof}
+
+\begin{corollary}[Two-value supports]
+\label{cor:twovalues}
+In the same chosen maximum, a member having exactly two distinct part values has support $\{1,b\}$ with $b\ge2$, or one of
+\[
+\{2,\,3\},\quad\{2,\,4\},\quad\{2,\,5\},\quad\{3,\,5\}.
+\]
+\end{corollary}
+\begin{proof}
+Write the support as $\{a,b\}$ with $a<b$ and suppose $a>1$.
+By \cref{cor:higherintersection} with $r=3$ applied to the self-pair,
+we have $a\le 3$.
+Replace~$a$ by ones.
+For $a=3$ we could also split~$b$ as $2+(b-2)$
+if $b=4$ or $b\ge 6$.
+For $a=2$ we could split~$b$ as $3+(b-3)$ if $b\ge 6$.
+Each such split would contradict \cref{prop:refinement},
+leaving exactly the listed possibilities.
+\end{proof}
+
+For the sets~$C,U$ in \cref{prop:refinement},
+the bipartite graph joining a common value~$c$
+to its proper divisors absent from~$U$ has no matching saturating~$C$.
+Such a matching would give disjoint singleton replacement supports,
+contrary to \cref{prop:refinement}.
+By Hall's theorem as stated by \citet[Thm.~2.1.2]{Diestel2010},
+some subset of~$C$ therefore has fewer available divisors than common values.
+For example,
+if two members avoid~$1$ and~$2$ and have exactly two common values,
+both must be odd.
+Otherwise we could match an even common value to~$2$ and the other to~$1$.
+
+
+
+\subsection{Representations of decreasing weighted rules}
+\label{sec:representations}
+\label{sec:weights}
+
+Here a decreasing integer weight vector means a vector of integers
+$w_1\ge\dots\ge w_n\ge 0$.
+An odd total eliminates ties on every support.
+
+\begin{proposition}[Equivalent representations and zero final coordinates]
+\label{prop:weights}
+The following statements hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Distinct decreasing integer vectors with the same odd total
+and greatest common divisor~$1$ can represent the same optimum.
+\item Every family given by finitely supported decreasing nonnegative real
+weights is contained in one given by decreasing integer weights of odd total.
+\item For $n\ge 2$ every optimum in the decreasing weighted-majority class
+has a representation with $w_n=0$.
+This includes every unrestricted maximum represented by decreasing weights.
+\item Every decreasing integer vector of odd total has an equivalent
+decreasing integer representation of odd total with all coordinates positive.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For (i),
+at $n=3$ the vectors $(6,3,2)$ and $(7,3,1)$ both give the star at~$1$.
+This is the unique maximum since the only partition outside the star
+is disjoint from both its members.
+Each vector has total~$11$ and greatest common divisor~$1$.
+
+For (ii),
+first drop all weights beyond~$n$.
+This can only increase the scores of feasible supports.
+Multiply the remaining coordinates by a common positive integer
+and round down,
+adding one to the first coordinate if needed to make the total odd.
+The order is preserved and each score differs from its scaled value
+by at most $n+1$.
+Since there are only finitely many accepted supports,
+a sufficiently large multiplier preserves every positive score.
+
+For (iii),
+we can again drop weights beyond~$n$ without shrinking the family.
+A decreasing vector rejects the partition~$(n)$ when $n\ge 2$,
+since $\sum_i w_i\ge 2w_n$.
+It is the only partition of~$n$ containing~$n$.
+Setting $w_n=0$ preserves every previously accepted member
+and keeps~$(n)$ rejected.
+For an optimum in the stated class,
+maximal cardinality therefore forces equality of the original and new families.
+
+For (iv),
+let $W=\sum_i w_i$ be odd.
+Replace each weight~$w_i$ by $Kw_i+1$ for an integer $K>n$
+such that $K+n$ is odd.
+Each old signed score is a nonzero odd integer.
+The new score on~$S$ is $K$ times the old score plus $2\abs{S}-n$.
+The latter term has absolute value at most~$n$,
+so every sign is preserved.
+The total $KW+n$ is odd and all coordinates are positive.
+\end{proof}
+
+Thus an optimal weighted rule at $n\ge 2$ has a representation
+with zero final coordinate and another with every coordinate positive.
+\Cref{prop:weights} describes the flexibility of its weight representations.
+
+\begin{proposition}[A short positive prefix for weighted rules]
+\label{prop:weightedprefix}
+Every decreasing weighted-majority family on~$\PP_n$ is contained in
+a family of the same kind with positive weights confined to the prefix~$[K(n)]$,
+where
+\begin{equation}
+\label{eq:weightedcap}
+K(n)=\left\lceil\frac{\sqrt{16n+1}-3}{2}\right\rceil.
+\end{equation}
+Hence some optimum in this weighted class has positive-prefix length at most $K(n)\sim2\sqrt n$.
+\end{proposition}
+\begin{proof}
+Subtract a weight proportional to the part value,
+stopping at zero.
+More precisely,
+put $K=K(n)$ and set
+\begin{equation}
+\label{eq:weightcut}
+c=\frac{w_{K+1}}{K+1},
+\qquad
+w'_j=[w_j-cj]_+.
+\end{equation}
+The new weights are decreasing and vanish for $j>K$.
+A feasible support~$S$ loses at most $c\sum_{j\in S}j\le cn$ in weight.
+Each of the first~$K+1$ weights loses exactly~$cj$
+since $w_j\ge w_{K+1}\ge cj$ there.
+The total loss is therefore at least
+\[
+c\sum_{j=1}^{K+1}j
+=\frac{c(K+1)(K+2)}2
+\ge 2cn
+\]
+by \cref{eq:weightedcap}.
+Thus no signed score decreases,
+so \cref{eq:weightcut} preserves every win.
+\end{proof}
+
+
+
+
+\section{Optimal rules on a fixed core}
+\label{sec:fixedcore}
+
+Trace counts turn the partition problem on a fixed core into a finite optimization problem.
+We determine its eventual optimum,
+characterize all exchanges between maximal trace rules,
+and quantify stability around the eventual rule.
+
+
+
+\subsection{Trace counts and the eventual optimum}
+\label{sec:tracecounts}
+
+For a trace~$S\subseteq[r]$ write $s(S)=\sum_{j\in S}j$
+and $S^c=[r]\setminus S$.
+Define the trace counts by
+\begin{equation}
+\label{eq:traceweight}
+a_{n,r}(S)=|\{\lambda\in\PP_n\colon\supp(\lambda)\cap[r]=S\}|.
+\end{equation}
+The generating function and inclusion--exclusion give
+\begin{equation}
+\label{eq:tracecount}
+\sum_{n\ge0}a_{n,r}(S)q^n
+=q^{s(S)}Z(q)\prod_{j\in S^c}(1-q^j),
+\qquad
+a_{n,r}(S)=\sum_{T\supseteq S}(-1)^{|T\setminus S|}p(n-s(T)).
+\end{equation}
+
+A \emph{Boolean family} on~$[r]$ is a collection $G\subseteq 2^{[r]}$,
+where $2^{[r]}$ denotes the set of all subsets of~$[r]$.
+It is \emph{upward closed}, or \emph{monotone},
+if $S\in G$ and $S\subseteq T\subseteq[r]$ imply $T\in G$.
+It is \emph{self-dual} if exactly one of~$S$ and~$S^c$ belongs to~$G$
+for each $S\subseteq[r]$.
+The corresponding Boolean function is~$\one_{\{S\in G\}}$.
+We also call accepted traces \emph{winning} and rejected traces \emph{losing}.
+A \emph{minimal winner} is a winning trace with no winning proper subset.
+A coordinate~$j$ is \emph{essential} if some pair of traces differing
+only in the presence of~$j$ receive different decisions.
+When complementary trace counts are unequal,
+the \emph{heavier-trace rule} chooses the trace with larger~$a_{n,r}$
+from each pair~$\{S,S^c\}$.
+
+\begin{theorem}[Eventual unique optimum on a fixed core]
+\label{thm:fixedcore}
+Fix an integer $r\ge 1$.
+For all sufficiently large~$n$,
+the unique largest intersecting family determined by the core~$[r]$
+accepts precisely the traces~$S$ satisfying
+\begin{equation}
+\label{eq:fixedrule}
+|S|>r/2,
+\qquad\text{or}\qquad
+|S|=r/2\ \text{ and }\ \prod_{j\in S}j<\sqrt{r!}.
+\end{equation}
+This is the decreasing weighted-majority rule with weights $w_j=C-\log j$
+on the core~$[r]$ and zero elsewhere,
+for any constant $C>\log(r!)$.
+\end{theorem}
+
+\begin{lemma}[Complementary-pair bound]
+\label{lem:complementbound}
+Assume $r\ge 1$ and the hypothesis of \cref{lem:realization}.
+Every intersecting family determined by $[r]$ has size at most
+\begin{equation}
+\label{eq:complementbound}
+\sum_{\{S,\,S^c\}}\max\{a_{n,r}(S),\,a_{n,r}(S^c)\},
+\end{equation}
+where each unordered complementary pair occurs once.
+If the comparisons are strict and the heavier-trace rule is upward closed,
+its partition family~$\FF^+$ is the unique optimum.
+More precisely,
+writing $a_+>a_-$ for the counts in each pair,
+we have
+\begin{equation}
+\label{eq:pairgap}
+\abs{\FF^+}-\abs{\FF}
+\ge\brk2{\min_{\{S,S^c\}}\frac{a_+-a_-}{a_++a_-}}
+\abs{\FF^+\mathbin\triangle\FF}
+\end{equation}
+for every intersecting family~$\FF$ determined by~$[r]$.
+\end{lemma}
+\begin{proof}
+By \cref{lem:realization} at most one trace in each pair is accepted,
+giving \cref{eq:complementbound}.
+An upward self-dual rule is intersecting by
+\citet[Sec.~1.1, pp.~8--9]{Jukna2012},
+so under the additional hypotheses~$\FF^+$ attains the bound.
+Choosing the lighter trace loses $a_+-a_-$ and changes $a_++a_-$ decisions.
+Choosing neither loses~$a_+$ and changes~$a_+$ decisions.
+Summing gives \cref{eq:pairgap},
+whose positive coefficient proves uniqueness.
+\end{proof}
+
+
+\begin{proof}[Proof of \cref{thm:fixedcore}]
+Removing one copy of each element of~$S$ gives
+$a_{n,r}(S)=p_{-S^c}(n-s(S))$.
+For a fixed finite forbidden set~$U$,
+\citet[Thm.~2]{Hancl2020} proved
+\begin{equation}
+\label{eq:fixedforbidden}
+p_{-U}(m)\sim p(m)\brk1{\frac{\alpha}{\sqrt m}}^{\abs{U}}\prod_{j\in U}j.
+\end{equation}
+Since the shift $s(S)$ is fixed,
+\cref{eq:fixedforbidden,eq:HR} give
+\begin{equation}
+\label{eq:fixedasymptotic}
+a_{n,r}(S)
+\sim p(n)\brk1{\frac{\alpha}{\sqrt n}}^{r-\abs{S}}\prod_{j\in S^c}j.
+\end{equation}
+Thus among complementary traces of different sizes
+the one with more elements eventually wins.
+At equal cardinality the smaller product wins.
+There are no product ties on the middle level.
+Indeed for $r\ge 2$ Bertrand's postulate as proved by
+\citet[p.~194]{Erdos1932} supplies a prime in $(r/2,r]$
+with exponent one in~$r!$,
+so $r!$ cannot be a square.
+For $r=1$ there is no middle level.
+All comparisons stabilize simultaneously since there are finitely many.
+The resulting rule in \cref{eq:fixedrule} is upward closed,
+so \cref{lem:complementbound} gives the unique optimum.
+
+For the asserted weights the signed score is
+\begin{equation}
+\label{eq:fixedscore}
+(2|S|-r)C+\log(r!)-2\log\prod_{j\in S}j.
+\end{equation}
+Off the middle level the first term in \cref{eq:fixedscore}
+determines the sign since the remainder has absolute value at most $\log(r!)$.
+On the middle level the sign gives precisely the product comparison
+in \cref{eq:fixedrule}.
+\end{proof}
+
+\begin{example}[The eventual rules on three and four values]
+\label{ex:fixedcore}
+For $r=3$,
+\cref{thm:fixedcore} accepts precisely the traces containing at least two values,
+so unit weights suffice.
+For $r=4$,
+all traces of size at least~$3$ win and those of size at most~$1$ lose.
+Only the middle level needs a product comparison.
+By \cref{eq:fixedasymptotic},
+its three complementary pairs have the limiting ratios in \cref{tab:fourcore}.
+Every displayed ratio exceeds~$1$,
+so the winning two-element traces are exactly
+$\{1,2\}$,
+$\{1,3\}$,
+and~$\{1,4\}$.
+Together with~$\{2,3,4\}$,
+these are the minimal winners of the rule with weights~$(2,1,1,1)$.
+Thus the product test recovers the construction of \cref{ex:majority}
+for all sufficiently large~$n$.
+\begin{table}[ht]
+\caption{Middle-level comparisons on the fixed core~$[4]$.}
+\label{tab:fourcore}
+\centering
+\begin{tabular}{>{$}c<{$} >{$}c<{$} >{$}c<{$} >{$}c<{$} >{$}c<{$}}
+\toprule
+S&S^c&\prod_{j\in S}j&\prod_{j\in S^c}j
+&\lim_{n\to\infty}a_{n,4}(S)/a_{n,4}(S^c)
+\\
+\midrule
+\{1,2\}&\{3,4\}&2&12&6
+\\
+\{1,3\}&\{2,4\}&3&8&8/3
+\\
+\{1,4\}&\{2,3\}&4&6&3/2
+\\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{example}
+
+The eventual rule in \cref{thm:fixedcore} supplies the reference family
+for the stability bounds in \cref{sec:stability}.
+We next characterize exchanges between arbitrary maximal trace rules.
+
+
+
+\subsection{Exact exchanges between trace rules}
+\label{sec:exchanges}
+
+For $r\ge 1$ under the hypothesis of \cref{lem:realization},
+all trace counts are positive and accepted traces intersect.
+An optimum trace family is therefore inclusion-maximal intersecting.
+Such a family contains every superset of each winner,
+and any losing trace is disjoint from a winner by maximality.
+Its complement then wins.
+This is the maximal-family interpretation of the self-duality criterion
+of \citet[Sec.~1.1, pp.~8--9]{Jukna2012}.
+
+Every unrestricted maximum likewise has a monotone self-dual
+Boolean representation on~$[n]$.
+It contains every partition sharing its exact support with a member,
+by maximality.
+The upward closure of its supports,
+consisting of all subsets of~$[n]$ containing at least one of those supports,
+can be extended to an inclusion-maximal intersecting set family on~$[n]$.
+That extension is upward and self-dual.
+Restricting it to feasible partition supports recovers the original maximum,
+since accepting any further feasible support would enlarge it.
+The extension on infeasible supports may be nonunique.
+
+For a Boolean family~$G$,
+a collection $\mathcal D\subseteq G$ is a \emph{relative downset in~$G$}
+if $S\in\mathcal D$ and $T\in G$ with $T\subseteq S$
+imply $T\in\mathcal D$.
+
+\begin{theorem}[Complete exchange criterion]
+\label{thm:exchanges}
+Assume $n\ge r(r+1)/2+2r+2$ and $r\ge 2$.
+Let~$G$ be an upward self-dual trace family.
+Replacing a collection~$\mathcal D\subseteq G$ by its complements
+preserves upwardness and self-duality exactly when both conditions hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The collection~$\mathcal D$ is a relative downset in~$G$.
+\item Every pair~$S,T\in\mathcal D$ satisfies $S\cup T\ne[r]$,
+including equal pairs.
+\end{enumerate}
+Every competing upward self-dual family is obtained by such an exchange.
+Consequently the rule~$G$ is optimal exactly when every permitted
+collection~$\mathcal D$ satisfies
+\begin{equation}
+\label{eq:exchange}
+\sum_{S\in\mathcal D}\bigl(a_{n,r}(S)-a_{n,r}(S^c)\bigr)\ge0.
+\end{equation}
+It is uniquely optimal exactly when the inequality is strict for every nonempty permitted exchange.
+\end{theorem}
+\begin{proof}
+Reversing complementary pairs preserves self-duality.
+For a self-dual family,
+intersection forces upwardness since a losing superset
+would have a winning complement disjoint from the original winner.
+Conversely an upward self-dual family is intersecting.
+It therefore suffices to check intersection.
+The retained winners already intersect.
+A new winner~$S^c$ is disjoint from a retained winner~$T$
+exactly when $T\subseteq S$,
+so excluding such pairs is precisely condition~\textup{(i)}.
+Two new winners~$S^c,T^c$ are disjoint exactly when $S\cup T=[r]$,
+giving condition~\textup{(ii)}.
+
+For any competing upward self-dual family~$H$
+take $\mathcal D=G\setminus H$.
+Self-duality identifies $H\setminus G$ with the complements of~$\mathcal D$.
+The decrease in the number of accepted partitions is exactly
+the sum in \cref{eq:exchange}.
+Every optimum is upward and self-dual,
+so the comparisons characterize both optimality and uniqueness.
+\end{proof}
+
+\begin{example}[A permitted flip and a forbidden double flip]
+\label{ex:exchange}
+Take $r=3$ and $n\ge 14$,
+so \cref{lem:realization} applies.
+Start with the majority rule
+\[
+G=\{\{1,2\},\{1,3\},\{2,3\},\{1,2,3\}\}.
+\]
+The exchange $\mathcal D=\{\{2,3\}\}$ is permitted since
+its only member is a minimal winner and a proper subset of~$[3]$.
+Replacing~$\{2,3\}$ by~$\{1\}$ produces the star of all traces containing~$1$.
+By \cref{eq:exchange},
+the loss in the number of accepted partitions is exactly
+\[
+a_{n,3}(\{2,3\})-a_{n,3}(\{1\}).
+\]
+In contrast,
+$\mathcal D=\{\{1,2\},\{1,3\}\}$ is a relative downset
+but violates condition~\textup{(ii)} of \cref{thm:exchanges}.
+The two removed traces cover~$[3]$,
+so their complements~$\{3\}$ and~$\{2\}$ are disjoint.
+The resulting rule is not intersecting.
+\end{example}
+
+Under the hypotheses of \cref{thm:exchanges},
+every minimal winner~$S$ is proper.
+Indeed self-duality chooses one of the two proper sets~$\{1\}$
+and $[r]\setminus\{1\}$.
+Thus a single minimal winner can always be flipped.
+In an optimum it follows that $a_{n,r}(S)\ge a_{n,r}(S^c)$
+at every minimal winner,
+with equality giving a second optimum.
+
+
+
+\subsection{Stability and closest competing rules}
+\label{sec:stability}
+
+\begin{theorem}[Fixed-core stability]
+\label{thm:fixedstability}
+For a fixed integer $r\ge 1$ let~$\FF_r^*(n)$
+be the eventual unique optimum of \cref{thm:fixedcore}.
+Set $\eta_r=1$ for odd~$r$.
+For even~$r$ set
+\begin{equation}
+\label{eq:stabilityconstant}
+\eta_r=\min_{|S|=r/2}
+\frac{|\prod_{j\in S}j-\prod_{j\in S^c}j|}
+{\prod_{j\in S}j+\prod_{j\in S^c}j}>0.
+\end{equation}
+Every intersecting family $\FF$ determined by $[r]$ satisfies
+\[
+M_r(n)-|\FF|\ge(\eta_r-o(1))\,|\FF\mathbin\triangle\FF_r^*(n)|,
+\]
+uniformly in $\FF$. For even $r$, $\eta_r\ge(4r!+1)^{-1/2}$.
+\end{theorem}
+\begin{proof}
+For large~$n$ the heavier-trace rule gives~$\FF_r^*(n)$
+by the proof of \cref{thm:fixedcore}.
+By \cref{eq:fixedasymptotic} the ratio in \cref{eq:pairgap}
+tends to one for pairs of unequal cardinality
+and to the product ratio in \cref{eq:stabilityconstant} for equal cardinality.
+The minimum over the finitely many pairs thus tends to~$\eta_r$.
+For even~$r$ the two middle-level products~$P,Q$ satisfy $PQ=r!$
+and $d=\abs{P-Q}\ge 1$,
+so
+\[
+\frac{d}{P+Q}
+=\frac{d}{\sqrt{d^2+4r!}}
+\ge\frac{1}{\sqrt{1+4r!}}.\qedhere
+\]
+\end{proof}
+
+\begin{corollary}[The closest competing maximal rule]
+\label{cor:closest}
+Assume $r\ge 2$ and $n\ge r(r+1)/2+2r+2$.
+If the heavier-trace rule is upward and all complementary comparisons are strict,
+the largest distinct inclusion-maximal intersecting trace rule
+is obtained by flipping a single minimal winner~$S$
+minimizing $a_{n,r}(S)-a_{n,r}(S^c)$.
+The loss is exactly this minimum.
+\end{corollary}
+\begin{proof}
+By \cref{thm:exchanges} each competing maximal rule removes a nonempty
+relative downset,
+which contains a minimal winner.
+All terms of its loss in \cref{eq:exchange} are positive.
+The least possible loss is therefore attained by flipping a single
+minimal winner with smallest difference,
+and only such a flip can attain it.
+\end{proof}
+
+
+
+
+\section{Finite classifications and balanced trades}
+\label{sec:finite}
+
+We apply the core theory to exact finite classifications.
+Matching certificates determine the unrestricted maxima through~$n=80$.
+Trace counts and the complementary-pair bound determine successive optima
+on six part values and a balanced-trade example on eighteen part values.
+The companion programs verify the finite assertions using integer arithmetic.
+
+
+
+\subsection{The first global transition}
+\label{sec:globaltransition}
+
+Let
+\[
+\mathcal H=\{\{1,\,2\},\,\{1,\,3\},\,\{1,\,4\},\,\{2,\,3,\,4\}\},
+\qquad
+\mathcal H_n=\{\lambda\in\PP_n\colon H\subseteq\supp(\lambda)\text{ for some }H\in\mathcal H\}.
+\]
+The four generating sets pairwise intersect. Their size formula is
+\begin{equation}
+\label{eq:Hcount}
+\begin{aligned}
+|\mathcal H_n|
+={}&p(n-3)+p(n-4)+p(n-5)
+\\
+&-p(n-6)-p(n-7)-p(n-8)+p(n-9).
+\end{aligned}
+\end{equation}
+Both the construction and the formula are due to
+\citet[Prop.~6.1]{PersonSchweser2026}.
+It is the majority rule with weights $(2,1,1,1)$
+from \cref{ex:majority}.
+
+\begin{lemma}[Matching and uniqueness certificate]
+\label{lem:matching}
+Let $\mathcal A\subseteq\PP_n$ be intersecting. Suppose there is an injection
+\[
+f\colon\PP_n\setminus\mathcal A\longrightarrow\mathcal A
+\]
+such that each partition~$\lambda$ outside~$\mathcal A$
+is disjoint from its image~$f(\lambda)$.
+Then $M(n)=\abs{\mathcal A}$.
+If every outsider also has a disjoint member
+of $\mathcal A\setminus\operatorname{im}f$,
+the family~$\mathcal A$ is the unique maximum.
+\end{lemma}
+\begin{proof}
+Form the graph on~$\PP_n$ whose edges join disjoint partitions.
+An intersecting family is an independent set,
+and its complement is a vertex cover.
+The standard matching--cover inequality,
+as stated by \citet[Ch.~2]{Diestel2010},
+bounds every vertex cover below by the number of edges in a matching.
+The injection supplies $p(n)-|\mathcal A|$ disjoint edges,
+so every intersecting family has size at most~$|\mathcal A|$.
+For equality,
+an independent set must choose one endpoint of each matching edge
+and every unmatched vertex.
+The additional hypothesis then excludes every outsider,
+proving uniqueness.
+\end{proof}
+
+\begin{theorem}[Exact classification through $80$ (computer-assisted)]
+\label{thm:smalln}
+For $n=1$ and $3\le n\le 56$ the star at~$1$ is the unique maximum.
+For $n=2$ both singleton families are maximum.
+For $57\le n\le 80$ the family~$\mathcal H_n$ is the unique maximum.
+Its first four sizes are
+\[
+\begin{array}{c|rrrr}
+n&57&58&59&60
+\\
+\hline
+M(n)&527254&615129&717017&834521.
+\end{array}
+\]
+Thus the first size with $M(n)>p(n-1)$ is $n=57$.
+\end{theorem}
+\begin{proof}[Certificate and verification]
+Two partitions with the same support have the same disjoint neighbors.
+We may therefore match entire support classes using integer capacities.
+Each unit sent between two classes pairs one previously unused partition
+on either side.
+For each proposed family we check that all outside demands are met,
+no inside capacity is exceeded,
+every used edge joins disjoint supports,
+and every outside class has a neighbor with unused capacity.
+By \cref{lem:matching} these checks prove optimality and uniqueness.
+The exception at~$n=2$ is a single edge,
+which gives the two singleton maxima directly.
+
+Through~$n=60$ the program \nolinkurl{reproduce_global_1_60.py}
+groups the outsiders and matches them to individual insiders,
+using augmenting paths when necessary.
+For $61\le n\le 80$ the program \nolinkurl{global_match_compressed.py}
+groups both sides.
+In particular it gives $M(80)=14056451$.
+
+At the transition the program \nolinkurl{verify_global_57.py}
+independently enumerates the supports and verifies
+\nolinkurl{global_57_certificate.json}.
+Of the $p(57)=614154$ partitions,
+exactly $\abs{\mathcal H_{57}}=527254$ are insiders,
+in agreement with \cref{eq:Hcount}.
+All $86900$ outsiders are matched and $440354$ insiders remain unpaired.
+\end{proof}
+
+By uniqueness the least core size is~$1$ for $3\le n\le 56$
+and~$4$ for $57\le n\le 80$.
+In the second range the accepted partition $(n-5,\,4,\,1)$
+and the rejected partition $(n-1,\,1)$ have the same trace on~$[3]$.
+
+
+
+\subsection{The next transitions on a six-part core}
+\label{sec:sixtransitions}
+
+\begin{theorem}[Exact six-part transitions (computer-assisted)]
+\label{thm:sixtransitions}
+For the core~$[6]$ the unique optimum in each indicated range
+is represented by the corresponding weight vector below.
+\[
+\begin{array}{c|c|c}
+\text{range of }n&\text{weights}&\text{least total}
+\\
+\hline
+57\le n\le110&(2,\,1,\,1,\,1,\,0,\,0)&5
+\\
+111\le n\le192&(5,\,3,\,3,\,2,\,1,\,1)&15
+\\
+193\le n\le404&(4,\,3,\,2,\,2,\,1,\,1)&13
+\\
+405\le n\le2000&(3,\,2,\,2,\,2,\,1,\,1)&11.
+\end{array}
+\]
+Each displayed vector is coordinatewise least among decreasing nonnegative
+integer representations of its trace rule
+and hence is the unique one of least total.
+The successive transitions reverse exactly the complementary pairs
+\[
+\{1,\,4\}\longrightarrow\{2,\,3,\,5,\,6\},
+\qquad
+\{1,\,3\}\longrightarrow\{2,\,4,\,5,\,6\},
+\qquad
+\{1,\,2\}\longrightarrow\{3,\,4,\,5,\,6\}.
+\]
+\end{theorem}
+\begin{proof}[Verification]
+All traces are feasible and disjoint traces are incompatible
+by \cref{lem:realization},
+since $57\ge 21+12+2$.
+Write $\Delta_n(S)=a_{n,6}(S)-a_{n,6}(S^c)$.
+The program \nolinkurl{verify_support_proof.py} evaluates
+\cref{eq:tracecount} by integer arithmetic.
+For $111\le n\le 2000$ it checks $\Delta_n(S)>0$
+on each winning trace of the stated rule.
+All four rules are upward and self-dual by their nonnegative weights
+and odd totals,
+so \cref{lem:complementbound} proves uniqueness in these three ranges.
+
+For the rest of this subsection a string of digits denotes a set,
+as in $13=\{1,3\}$.
+For $57\le n\le 110$ the only winners that can have nonpositive differences
+are the three traces $1456$, $2346$, and~$23456$.
+For instance $\Delta_{57}(2346)=-1476$.
+By \cref{thm:exchanges},
+removing a winner forces the removal of every winning subset.
+The three exceptions can therefore be grouped with other removed winners
+as in \cref{tab:sixloss}.
+
+\begin{table}[ht]
+\caption{Minimum losses for the first six-part rule over $57\le n\le 110$.
+Each loss is the sum of the differences~$\Delta_n$ in the group.}
+\label{tab:sixloss}
+\centering
+\begin{tabular}{l r}
+\toprule
+Removed winners in a group&\multicolumn{1}{c}{Minimum loss}
+\\
+\midrule
+Any single winner other than the three exceptions&821
+\\
+The pair $14,\,1456$&4633
+\\
+The pair $234,\,2346$&1348
+\\
+The four traces $234,\,2345,\,2346,\,23456$&431
+\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+If $1456$ is removed,
+group it with~$14$.
+If $23456$ is removed,
+use the whole last row.
+If $2346$ is removed but $23456$ is retained,
+group~$2346$ with~$234$.
+All groups are disjoint and each remaining trace contributes a positive
+singleton loss.
+Thus every nonempty exchange loses by \cref{tab:sixloss},
+proving uniqueness in the first range as well.
+Comparing the four lists of winners gives exactly the stated flips.
+
+We now determine the least weights in all four ranges.
+Replacing a single value~$i$ in a winner by~$j$ to obtain a loser
+forces $w_i>w_j$.
+All four rules turn wins into losses under the replacements
+\[
+136\longmapsto236,
+\qquad
+234\longmapsto235.
+\]
+Hence $w_1>w_2$ and $w_4>w_5$.
+For the last three rules we also have $w_6>0$
+because $146$ wins and $14$ loses.
+With decreasing nonnegative integer weights these inequalities already give
+the displayed coordinatewise lower bounds for the first and fourth rules.
+
+For the third rule the replacement $12\mapsto13$ gives $w_2>w_3$,
+which supplies the remaining bounds.
+For the second rule the replacement $13\mapsto14$ gives $w_3>w_4$.
+Thus $w_2,w_3\ge 3$ and $w_4\ge 2$.
+Since $13$ wins we have
+\[
+w_1>w_2-w_3+w_4+w_5+w_6\ge 4.
+\]
+In each range the stated vector attains every coordinatewise lower bound,
+so it is the unique representation of least total.
+\end{proof}
+
+Write $\mathcal G_n$ for the second rule. Its minimal winning traces are
+\[
+12,\quad13,\quad234,\quad145,\quad146,\quad2356.
+\]
+It differs from $\mathcal H_n$ only by the first complementary-pair exchange. Its gain is
+\[
+|\mathcal G_n|-|\mathcal H_n|=a_{n,6}(2356)-a_{n,6}(14).
+\]
+The exact values at the transition are
+\[
+|\mathcal G_{110}|-|\mathcal H_{110}|=-32850,
+\qquad
+|\mathcal G_{111}|-|\mathcal H_{111}|=13822,
+\]
+and $|\mathcal G_{111}|=621831746$.
+Thus $M(111)\ge |\mathcal G_{111}|>|\mathcal H_{111}|$.
+
+The first strict global failure of~$\mathcal H_n$ after~$n=57$
+lies in $[81,111]$ by \cref{thm:smalln}.
+For $57\le n\le 110$ any unrestricted maximum distinct from~$\mathcal H_n$
+requires a core of size at least~$7$ by \cref{thm:sixtransitions}.
+In particular the value of~$\kappa(n)$ is either~$4$ or at least~$7$.
+For $111\le n\le 2000$ every unrestricted maximum requires a core
+of size at least~$6$,
+since the unique six-part optimum uses all six coordinates.
+The final rule also agrees with the eventual optimum of \cref{thm:fixedcore}
+by the middle-level product test.
+
+
+
+\subsection{A balanced-trade certificate on eighteen part values}
+\label{sec:trade}
+
+A \emph{trading transform} on~$[r]$ consists of two lists of traces
+of equal length,
+with each part value occurring equally often in the two lists.
+A \emph{balanced trade} has winning traces in the first list
+and losing traces in the second.
+
+\begin{theorem}[A balanced-trade obstruction (computer-assisted)]
+\label{thm:trade}
+At $n=1200$, the unique largest intersecting family determined by $[18]$ accepts exactly
+\[
+\mathcal A=\{S\subseteq[18]\colon a_{1200,18}(S)>a_{1200,18}(S^c)\}.
+\]
+A balanced trade certifies the failure of every strict nonnegative
+weighted-majority representation of this partition family,
+including weights on all part values through~$1200$.
+\end{theorem}
+\begin{proof}
+The program \nolinkurl{core18_trade_certificate.py}
+computes the partition numbers through~$1200$ by Euler's pentagonal recurrence
+and the trace counts by Boolean M\"obius inversion in \cref{eq:tracecount}.
+It verifies all $131072$ strict complementary comparisons
+and checks monotonicity on all $2359296$ upward edges.
+Since $1200\ge 18\cdot19/2+2\cdot18+2$,
+\cref{lem:realization,lem:complementbound} prove unique optimality
+in this trace class.
+The resulting size is
+\[
+M_{18}(1200)=46129436909873580422922435039006029.
+\]
+
+Consider the four winning traces
+\[
+\begin{aligned}
+A&=\{2,\,4,\,6,\,7,\,10,\,11,\,12,\,14,\,16,\,18\},
+\\
+B&=\{3,\,5,\,6,\,7,\,8,\,11,\,12,\,13,\,15,\,17,\,18\},
+\\
+C&=\{1,\,2,\,4,\,5,\,9\},
+\\
+D&=\{1,\,3,\,8,\,9,\,10,\,13,\,14,\,15,\,16,\,17\}.
+\end{aligned}
+\]
+Abbreviate $a(S)=a_{1200,18}(S)$.
+For explicit positive witnesses, the differences $a(S)-a(S^c)$ are
+\[
+\begin{array}{c|r}
+S&a(S)-a(S^c)
+\\
+\hline
+A&10875978935631579142248762
+\\
+B&156563602423399258838560
+\\
+C&4014820877711483096146541
+\\
+D&2394125724356916775055219.
+\end{array}
+\]
+Each value in~$[18]$ occurs in exactly two of~$A$,~$B$,~$C$, and~$D$,
+and hence in exactly two of their complements.
+The four winners and their four complements thus form a balanced trade
+in the sense of \citet{TaylorZwicker1992}.
+
+The same count rules out representations allowing weights beyond~$18$.
+Realize the four winners as exact supports at size~$1200$.
+Starting with one copy of each element gives sums of~$100$,
+then~$115$,
+then~$21$,
+and finally~$106$.
+Add $550$ copies of~$2$ to the first partition,
+add $217$ copies of~$5$ to the second,
+add $1179$ copies of~$1$ to the third,
+and add $1094$ copies of~$1$ to the fourth.
+All four sums are now~$1200$ with the supports unchanged.
+Adding their strict winning inequalities would give
+\[
+2\sum_{j\le 18}w_j>2\sum_{j\le 1200}w_j,
+\]
+which is impossible for nonnegative weights.
+\end{proof}
+
+
+
+
+\section{Conjectures and further directions}
+\label{sec:questions}
+
+The order of the deficit is determined by \cref{thm:deficit}. The next questions concern exact extremizers.
+
+\begin{conjecture}[Sharp core size]
+\label{conj:core}
+The smallest initial core among unrestricted maximum families satisfies
+\[
+\kappa(n)\sim b_*\sqrt n.
+\]
+\end{conjecture}
+\Cref{prop:quantitativecore} gives the lower bound
+$\kappa(n)\ge b_*\sqrt n-O(n^{1/3})$,
+and \cref{thm:profile} attains the core size~$b_*\sqrt n+O(1)$
+with the optimal order of the deficit.
+\Cref{thm:coreupper} gives $\kappa(n)\le(4+o(1))\sqrt n$.
+
+\begin{conjecture}[An unrestricted weighted optimum]
+\label{conj:weighted}
+For every $n$, some unrestricted maximum family is a decreasing weighted-majority family.
+\end{conjecture}
+The balanced-trade example in \cref{thm:trade}
+motivates studying weighted optima while varying the determining core.
+
+Other concrete questions are the following.
+\begin{enumerate}
+\item Determine whether unrestricted maximum families are eventually unique,
+or identify infinite families of ties.
+A quantitative intermediate question is whether
+$|\mathcal A_n|=o(D(n))$,
+with~$\mathcal A_n$ defined in \cref{eq:commonregions}.
+\Cref{eq:commondeficit} gives the current bound $|\mathcal A_n|\le 2D(n)$.
+\item Determine the sharp largest minimum part among members of maximum families.
+Is the constant~$d_0$ in \cref{eq:universalsupport} attainable asymptotically?
+\Cref{cor:endpointrigidity} describes the necessary support shape
+if such a sequence exists.
+\item If a weighted optimum exists,
+characterize its shortest positive-prefix representations.
+The weights themselves need not be unique by \cref{prop:weights}.
+\item Does the normalized deficit $n^{9/8}e^{-2a_*\sqrt n}D(n)$ converge?
+If so,
+determine its limit and whether the explicit profile has the same limit.
+\item Describe the exact trace rule in the critical regime $r\sim b_*\sqrt n$.
+The log-odds profile attains the sharp order at the critical core size,
+while balanced trades can obstruct exact threshold representations.
+\end{enumerate}
+
+
+
+
+\appendix
+
+
+
+
+\section{Reproducibility and verification}
+\label{app:certificates}
+
+The analytic results have proofs independent of the computations.
+The support identity in \cref{lem:upper} uses Fristedt's randomization.
+The two applications of the Berry--Esseen inequality control the size
+in \cref{lem:countcompletion} and the score in \cref{lem:centralscore}.
+The same size estimate yields the forbidden-part estimate in
+\cref{lem:uniformsaddle}.
+The pair comparison in \cref{prop:pairtest} applies to the unrestricted problem
+and again to the prescribed core by \cref{lem:realization}.
+For a fixed core we use the complementary Schur asymptotic of
+\citet[Thm.~2]{Hancl2020}.
+
+The exact computer-assisted statements are
+\cref{thm:smalln,thm:sixtransitions,thm:trade}.
+From the manuscript directory run the following programs
+with Python~3.10 or later and assertions enabled.
+They use only the standard library.
+\begin{verbatim}
+python3 reproduce_global_1_60.py
+python3 verify_global_57.py
+python3 global_match_compressed.py {61..80}
+python3 verify_support_proof.py
+python3 core18_trade_certificate.py
+\end{verbatim}
+The first and third programs construct and verify the matchings.
+The second independently checks \nolinkurl{global_57_certificate.json}.
+The range expansion in the third command uses Bash or Zsh.
+An explicit list of integers works as well.
+The fourth program uses coin change and inclusion--exclusion
+to check the exchange sums in \cref{tab:sixloss},
+the remaining complementary comparisons through~$2000$,
+the three changes of rule,
+the winner and loser comparisons used for the weight bounds,
+and all decreasing integer representations through the stated minimum totals.
+The fifth program verifies the eighteen-part comparisons,
+the upward edges,
+and the trade.
+All certificate decisions use integer arithmetic.
+
+Additional checks can be run with
+\begin{verbatim}
+python3 next_transition_certificate.py
+python3 verify_proof_revision.py
+python3 verify_completion.py
+python3 verify_new_results.py
+\end{verbatim}
+The first program independently verifies the first six-part range
+by enumerating all $2646$ maximal intersecting rules.
+The others check the refinement operation,
+completion counts,
+common intersections,
+interval comparisons,
+and numerical constants from the earlier proof.
+The new program \nolinkurl{verify_support_proof.py} also checks
+the support identity with rational probabilities,
+the counts with marked extra copies,
+the reflection argument,
+and the linear weight reduction on finite examples.
+Its product and mean checks use floating-point arithmetic.
+These checks supplement the proofs.
+The directory \nolinkurl{verification_2026_11_15} and
+the file \nolinkurl{literature_audit.txt} document the earlier revision.
+
+The graph at the end of \cref{sec:main} is generated by
+the \href{https://ctan.org/pkg/proofgraph}{\texttt{proofgraph}} package.
+The local \nolinkurl{.latexmkrc} renders its dependency data
+with \nolinkurl{scripts/render_proofgraph.cjs}.
+The file \nolinkurl{proof_dependencies.tex} records dependencies expressed
+through formulas or through text preceding a proof.
+The renderer checks that the graph is acyclic
+and removes edges whose dependencies are already represented by directed paths.
+
+
+
+
+
+
+\section*{Disclosure of AI assistance}
+
+OpenAI's Codex was used extensively in developing and revising this manuscript.
+Its contributions included proposing proof ideas and mathematical deductions,
+simplifying and checking arguments,
+searching the literature and checking citations,
+drafting and revising exposition and examples,
+and writing and running verification programs.
+It also assisted with LaTeX preparation and the proof-dependency graph.
+AI assistance therefore extended to the mathematical content of the paper.
+The authors retain responsibility for the correctness of the results,
+the proofs,
+the citations,
+and the computational claims.
+
+\begin{thebibliography}{15}
+
+\bibitem[Borg(2016)]{Borg2016}
+P.~Borg.
+\newblock Intersecting integer partitions.
+\newblock \emph{Australas. J. Combin.}, 66(2):265--275, 2016.
+\newblock URL \url{https://ajc.maths.uq.edu.au/pdf/66/ajc_v66_p265.pdf}.
+
+\bibitem[Chen et~al.(2011)Chen, Goldstein, and Shao]{ChenGoldsteinShao2011}
+L.H.Y. Chen, L.~Goldstein, and Q.-M. Shao.
+\newblock \emph{Normal Approximation by Stein's Method}.
+\newblock Probability and Its Applications. Springer, Berlin, 2011.
+\newblock URL \url{https://link.springer.com/book/10.1007/978-3-642-15007-4}.
+
+\bibitem[Diestel(2010)]{Diestel2010}
+R.~Diestel.
+\newblock \emph{Graph Theory}, volume 173 of \emph{Graduate Texts in Mathematics}.
+\newblock Springer, Heidelberg, 4th edition, 2010.
+\newblock URL \url{https://diestel-graph-theory.com/Sample.pdf}.
+
+\bibitem[Erd{\H{o}}s(1932)]{Erdos1932}
+P.~Erd{\H{o}}s.
+\newblock Beweis eines Satzes von Tschebyschef.
+\newblock \emph{Acta Litt. Sci. Szeged}, 5:194--198, 1932.
+\newblock URL \url{https://www.renyi.hu/~p_erdos/1932-01.pdf}.
+
+\bibitem[Esseen(1942)]{Esseen1942}
+C.-G. Esseen.
+\newblock On the Liapounoff limit of error in the theory of probability.
+\newblock \emph{Ark. Mat. Astr. Fys.}, 28A(9):1--19, 1942.
+\newblock URL \url{https://jugander.github.io/rare/Esseen1942_OnTheLiapounoffLimitOfError.pdf}.
+
+\bibitem[Fristedt(1993)]{Fristedt1993}
+B.~Fristedt.
+\newblock The structure of random partitions of large integers.
+\newblock \emph{Trans. Amer. Math. Soc.}, 337(2):703--735, 1993.
+
+\bibitem[Hajnal(1965)]{Hajnal1965}
+A.~Hajnal.
+\newblock A theorem on $k$-saturated graphs.
+\newblock \emph{Canad. J. Math.}, 17:720--724, 1965.
+\newblock URL \url{https://doi.org/10.4153/CJM-1965-072-1}.
+
+\bibitem[Han{\v{c}}l(2020)]{Hancl2020}
+J.~Han{\v{c}}l, Jr.
+\newblock Complementary Schur asymptotics for partitions.
+\newblock \emph{Discrete Math.}, 343(12):112110, 2020.
+\newblock URL \url{https://arxiv.org/abs/1812.05951}.
+
+\bibitem[Hardy and Ramanujan(1918)]{HardyRamanujan1918}
+G.H. Hardy and S.~Ramanujan.
+\newblock Asymptotic formul{\ae} in combinatory analysis.
+\newblock \emph{Proc. London Math. Soc. (2)}, 17:75--115, 1918.
+
+\bibitem[Jukna(2012)]{Jukna2012}
+S.~Jukna.
+\newblock \emph{Boolean Function Complexity: Advances and Frontiers}, volume~27 of \emph{Algorithms and Combinatorics}.
+\newblock Springer, Heidelberg, 2012.
+\newblock URL \url{https://web.vu.lt/mif/s.jukna/boolean/chapter1.pdf}.
+
+\bibitem[Maximon(2003)]{Maximon2003}
+L.C. Maximon.
+\newblock The dilogarithm function for complex argument.
+\newblock \emph{Proc. R. Soc. Lond. A}, 459(2039):2807--2819, 2003.
+\newblock URL \url{https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=150847}.
+
+\bibitem[Mosaki et~al.(2004)Mosaki, Nicolas, and S{\'a}rk{\"o}zy]{MosakiNicolasSarkozy2004}
+E.~Mosaki, J.-L. Nicolas, and A.~S{\'a}rk{\"o}zy.
+\newblock Partitions sans petites parts.
+\newblock \emph{J. Th{\'e}or. Nombres Bordeaux}, 16(3):607--638, 2004.
+\newblock URL \url{https://jtnb.centre-mersenne.org/article/JTNB_2004__16_3_607_0.pdf}.
+
+\bibitem[Nicolas and S{\'a}rk{\"o}zy(2000)]{NicolasSarkozy2000}
+J.-L. Nicolas and A.~S{\'a}rk{\"o}zy.
+\newblock On partitions without small parts.
+\newblock \emph{J. Th{\'e}or. Nombres Bordeaux}, 12(1):227--254, 2000.
+\newblock URL \url{https://www.numdam.org/item/JTNB_2000__12_1_227_0/}.
+
+\bibitem[Person and Schweser(2026)]{PersonSchweser2026}
+Y.~Person and T.~Schweser.
+\newblock Intersecting integer partitions: star bounds and counterexamples at every scale.
+\newblock arXiv:2610.01747v2, 2026.
+\newblock URL \url{https://arxiv.org/abs/2610.01747}.
+\newblock 25 October 2026.
+
+\bibitem[Taylor and Zwicker(1992)]{TaylorZwicker1992}
+A.~Taylor and W.~Zwicker.
+\newblock A characterization of weighted voting.
+\newblock \emph{Proc. Amer. Math. Soc.}, 115(4):1089--1094, 1992.
+
+\end{thebibliography}
+
+\end{document}
